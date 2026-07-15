@@ -1,0 +1,1564 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Liên hệ & Đăng ký tư vấn Captain Gen - Redesign Concept</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800;900&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    /* ==========================================================================
+      1. FOUNDATION LAYER - TOKENS
+      Inherited from Captain Gen master index layout
+    ========================================================================== */
+    :root {
+      --navy: #022B68;
+      --navy-2: #063777;
+      --orange: #EE430B;
+      --gold: #E19D02;
+      --soft-blue: #73A0E7;
+      --bamboo: #5E9F54;
+      --bamboo-dark: #3f783a;
+      --white: #FFFFFF;
+      --warm-white: #FFFDF7;
+      --warm-tint: #F8F4EA;
+      --tint: #F2F6FB;
+      --neutral: #F5F7FA;
+      --gray: #E9EDF2;
+      --charcoal: #24313F;
+      --muted: #5B6675;
+      --line: rgba(2, 43, 104, .09);
+      --shadow: 0 18px 52px rgba(2, 43, 104, .08);
+      --shadow-strong: 0 24px 64px rgba(2, 43, 104, .18);
+      --radius-xl: 30px;
+      --radius-l: 24px;
+      --radius-m: 16px;
+      --font-head: 'Inter', sans-serif;
+      --font-body: 'Open Sans', sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: var(--font-body);
+      color: var(--charcoal);
+      background: var(--warm-white);
+      -webkit-font-smoothing: antialiased;
+      line-height: 1.65;
+    }
+    h1, h2, h3, h4 { font-family: var(--font-head); text-wrap: balance; }
+    a { color: inherit; text-decoration: none; }
+    img, svg { display: block; max-width: 100%; }
+
+    /* ==========================================================================
+      2. UTILITIES & COMPOSITION - CUBEMO
+    ========================================================================== */
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+    .section-pad { padding: 84px 0; }
+    .bg-white { background: var(--warm-white); }
+    .bg-tint { background: var(--tint); }
+    .bg-neutral { background: var(--neutral); }
+    .bg-navy { background: var(--navy); color: var(--white); }
+    .bg-navy h1, .bg-navy h2, .bg-navy h3, .bg-navy h4 { color: var(--white); }
+    .text-gold { color: var(--gold) !important; }
+    .text-bamboo { color: var(--bamboo) !important; }
+    .lead-text { margin: 0; color: var(--muted); font-size: 16px; }
+    .lead-text-h { margin: 0; color: rgba(255,255,255,.76); font-size: 16px; }
+    .stack { display: flex; flex-direction: column; gap: var(--space, 1.5rem); }
+    .cluster { display: flex; flex-wrap: wrap; gap: var(--space, 1rem); align-items: center; }
+    .grid-l { display: grid; gap: var(--space, 1.5rem); grid-template-columns: repeat(auto-fit, minmax(min(var(--min-w, 18rem), 100%), 1fr)); }
+    .section-head { max-width: 740px; margin: 0 auto 44px; text-align: center; }
+    .section-title { margin: 0 0 14px; color: var(--navy); font-size: clamp(26px, 3vw, 36px); line-height: 1.22; font-weight: 800; }
+    .eyebrow {
+      display: inline-flex;
+      margin-bottom: 10px;
+      color: var(--bamboo);
+      font-family: var(--font-head);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+    }
+
+    /* ==========================================================================
+      3. BASE BLOCKS - HEADER, BUTTON, CARD
+    ========================================================================== */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255,255,255,.98);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--gray);
+    }
+    .header-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 16px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+    .brand { display: inline-flex; align-items: center; color: var(--navy); }
+    .brand img { display: block; height: 44px; width: auto; }
+    .nav-links ul {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    .nav-links a {
+      position: relative;
+      padding: 6px 0;
+      color: #4a5768;
+      font-family: var(--font-head);
+      font-size: 14px;
+      font-weight: 600;
+      transition: color .2s ease;
+      white-space: nowrap;
+    }
+    .nav-links a:hover, .nav-links a.active { color: var(--navy); }
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      left: 50%;
+      bottom: -4px;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--orange);
+      transform: translateX(-50%) scale(0);
+      transition: transform .2s cubic-bezier(.34,1.56,.64,1);
+    }
+    .nav-links a:hover::after, .nav-links a.active::after { transform: translateX(-50%) scale(1); }
+    .nav-right { display: flex; align-items: center; gap: 14px; }
+    .nav-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 11px 20px;
+      border-radius: 8px;
+      background: var(--orange);
+      color: #fff;
+      font-family: var(--font-head);
+      font-size: 13.5px;
+      font-weight: 700;
+      box-shadow: 0 2px 8px rgba(238, 67, 11, .2);
+      white-space: nowrap;
+    }
+    .nav-toggle { display: none; background: transparent; border: 0; color: var(--navy); font-size: 22px; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 24px;
+      border-radius: 10px;
+      border: 0;
+      cursor: pointer;
+      font-family: var(--font-head);
+      font-size: 14px;
+      font-weight: 800;
+      transition: opacity .2s, transform .1s, box-shadow .2s;
+    }
+    .btn:hover { opacity: .92; box-shadow: 0 10px 24px rgba(2,43,104,.10); }
+    .btn:active { transform: scale(.98); }
+    .btn-orange { background: var(--orange); color: #fff; }
+    .btn-navy { background: var(--navy); color: #fff; }
+    .btn-outline { background: transparent; color: var(--navy); border: 1.5px solid var(--navy); }
+    .btn-outline-white { background: transparent; color: #fff; border: 1.5px solid rgba(255,255,255,.5); }
+
+    .base-card {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-l);
+      padding: 28px;
+      box-shadow: 0 10px 28px rgba(2,43,104,.05);
+    }
+    .base-card h3 { color: var(--navy); margin: 0 0 8px; font-size: 20px; line-height: 1.3; }
+    .base-card p { color: var(--muted); margin: 0; font-size: 14px; }
+
+    /* ==========================================================================
+      4. PAGE-SPECIFIC BLOCKS - PROGRAM ECOSYSTEM HUB
+    ========================================================================== */
+    .ecosystem-hero {
+      position: relative;
+      overflow: hidden;
+      padding: 92px 0 76px;
+      background:
+        radial-gradient(circle at 78% 18%, rgba(225,157,2,.24), transparent 26%),
+        radial-gradient(circle at 12% 16%, rgba(94,159,84,.20), transparent 28%),
+        linear-gradient(180deg, var(--navy), #061f4b 94%);
+      color: #fff;
+    }
+    .ecosystem-hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      opacity: .17;
+      background-image:
+        linear-gradient(90deg, rgba(255,255,255,.12) 1px, transparent 1px),
+        linear-gradient(180deg, rgba(255,255,255,.10) 1px, transparent 1px);
+      background-size: 72px 72px;
+      mask-image: linear-gradient(180deg, #000, transparent 86%);
+    }
+    .ecosystem-hero__grid {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: minmax(0, 1.02fr) minmax(360px, .98fr);
+      gap: 48px;
+      align-items: center;
+    }
+    .ecosystem-hero h1 {
+      margin: 0 0 18px;
+      font-size: clamp(40px, 6vw, 70px);
+      line-height: .98;
+      letter-spacing: -.045em;
+      max-width: 720px;
+    }
+    .ecosystem-hero__actions { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 12px; }
+    .hero-trust-bar {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 28px;
+      max-width: 700px;
+    }
+    .hero-trust-item {
+      padding: 14px 14px 13px;
+      border-radius: 16px;
+      background: rgba(255,255,255,.08);
+      border: 1px solid rgba(255,255,255,.10);
+      backdrop-filter: blur(6px);
+    }
+    .hero-trust-item b {
+      display: block;
+      color: #fff;
+      font-family: var(--font-head);
+      font-size: 22px;
+      line-height: 1;
+      margin-bottom: 7px;
+    }
+    .hero-trust-item span { display: block; color: rgba(255,255,255,.72); font-size: 12px; font-weight: 700; line-height: 1.35; }
+
+    .compass-map {
+      position: relative;
+      min-height: 520px;
+      border-radius: 34px;
+      padding: 32px;
+      background: linear-gradient(145deg, rgba(255,255,255,.12), rgba(255,255,255,.045));
+      border: 1px solid rgba(255,255,255,.13);
+      box-shadow: 0 24px 70px rgba(0,0,0,.20);
+      overflow: hidden;
+      isolation: isolate;
+    }
+    .compass-map::before {
+      content: '';
+      position: absolute;
+      inset: 42px;
+      border-radius: 50%;
+      background:
+        radial-gradient(circle, rgba(225,157,2,.22) 0 6%, transparent 6% 26%, rgba(255,255,255,.10) 26% 27%, transparent 27% 52%, rgba(255,255,255,.08) 52% 53%, transparent 53% 100%);
+      border: 1px dashed rgba(255,255,255,.12);
+      z-index: -1;
+    }
+    .compass-core {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%,-50%);
+      width: 198px;
+      min-height: 198px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      text-align: center;
+      padding: 26px;
+      background: linear-gradient(180deg, #fff, #f8f4ea);
+      color: var(--navy);
+      border: 8px solid rgba(255,255,255,.12);
+      box-shadow: 0 18px 42px rgba(0,0,0,.22);
+    }
+    .compass-core b { display: block; font-family: var(--font-head); font-size: 20px; line-height: 1.15; }
+    .compass-core span { display: block; margin-top: 8px; color: var(--muted); font-size: 12.5px; font-weight: 700; }
+    .compass-node {
+      position: absolute;
+      width: 190px;
+      padding: 16px;
+      border-radius: 20px;
+      background: rgba(255,255,255,.94);
+      color: var(--charcoal);
+      border-top: 4px solid var(--c);
+      box-shadow: 0 16px 36px rgba(0,0,0,.18);
+    }
+    .compass-node::after {
+      content: '';
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--c);
+      box-shadow: 0 0 0 7px rgba(255,255,255,.22);
+    }
+    .compass-node h3 { margin: 0 0 4px; color: var(--navy); font-size: 16px; }
+    .compass-node p { margin: 0; color: var(--muted); font-size: 12.5px; line-height: 1.45; }
+    .compass-node--parents { left: 22px; top: 40px; --c: var(--gold); }
+    .compass-node--parents::after { right: -17px; bottom: 26px; }
+    .compass-node--children { right: 20px; top: 72px; --c: var(--bamboo); }
+    .compass-node--children::after { left: -17px; bottom: 22px; }
+    .compass-node--talent { right: 44px; bottom: 44px; --c: var(--orange); }
+    .compass-node--talent::after { left: -16px; top: 30px; }
+    .compass-node--adult { left: 34px; bottom: 54px; --c: var(--soft-blue); }
+    .compass-node--adult::after { right: -16px; top: 26px; }
+
+    .map-legend {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      position: absolute;
+      left: 28px;
+      right: 28px;
+      bottom: 20px;
+    }
+    .map-legend span {
+      display: inline-flex;
+      padding: 7px 10px;
+      border-radius: 999px;
+      background: rgba(255,255,255,.10);
+      border: 1px solid rgba(255,255,255,.10);
+      color: rgba(255,255,255,.82);
+      font-family: var(--font-head);
+      font-size: 11px;
+      font-weight: 800;
+    }
+
+    .belief-shell {
+      display: grid;
+      grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+      gap: 34px;
+      align-items: stretch;
+    }
+    .belief-manifesto {
+      position: relative;
+      padding: 34px;
+      border-radius: 30px;
+      background: linear-gradient(180deg, var(--navy), var(--navy-2));
+      color: #fff;
+      overflow: hidden;
+      box-shadow: var(--shadow-strong);
+    }
+    .belief-manifesto::after {
+      content: '';
+      position: absolute;
+      right: -70px;
+      bottom: -70px;
+      width: 190px;
+      height: 190px;
+      border-radius: 50%;
+      background: rgba(225,157,2,.18);
+    }
+    .belief-manifesto h2 { margin: 0 0 14px; color: #fff; font-size: clamp(28px, 3.2vw, 42px); line-height: 1.16; }
+    .belief-manifesto p { margin: 0 0 22px; color: rgba(255,255,255,.76); }
+    .belief-points { position: relative; z-index: 1; list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+    .belief-points li { display: flex; gap: 10px; color: rgba(255,255,255,.88); font-size: 14px; }
+    .belief-points li::before { content: '•'; color: var(--gold); font-weight: 900; flex: 0 0 auto; }
+    .belief-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 16px; }
+    .belief-card {
+      padding: 24px;
+      border-radius: 24px;
+      background: #fff;
+      border: 1px solid var(--line);
+      box-shadow: 0 10px 26px rgba(2,43,104,.05);
+    }
+    .belief-card .mark {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 42px;
+      height: 42px;
+      border-radius: 15px;
+      background: rgba(var(--rgb), .14);
+      color: var(--color);
+      font-family: var(--font-head);
+      font-size: 16px;
+      font-weight: 900;
+      margin-bottom: 14px;
+    }
+    .belief-card h3 { margin: 0 0 7px; color: var(--navy); font-size: 18px; }
+    .belief-card p { margin: 0; color: var(--muted); font-size: 13.5px; }
+
+    .journey-board {
+      position: relative;
+      overflow: hidden;
+      border-radius: 30px;
+      padding: 34px;
+      background: linear-gradient(135deg, rgba(255,255,255,.92), rgba(248,244,234,.70));
+      border: 1px solid rgba(2,43,104,.08);
+      box-shadow: var(--shadow);
+    }
+    .journey-board::before {
+      content: '';
+      position: absolute;
+      width: 520px;
+      height: 520px;
+      border-radius: 50%;
+      right: -220px;
+      top: -260px;
+      background: radial-gradient(circle, rgba(225,157,2,.18), rgba(94,159,84,.10) 48%, transparent 70%);
+      pointer-events: none;
+    }
+    .journey-board > * { position: relative; z-index: 1; }
+    .journey-lanes { display: grid; gap: 18px; }
+    .journey-lane {
+      display: grid;
+      grid-template-columns: 230px 1fr;
+      gap: 18px;
+      align-items: stretch;
+    }
+    .lane-head {
+      border-radius: 24px;
+      padding: 22px;
+      color: #fff;
+      background: linear-gradient(180deg, var(--navy), var(--navy-2));
+      border-top: 5px solid var(--c);
+      box-shadow: 0 14px 32px rgba(2,43,104,.12);
+    }
+    .lane-head b { display: inline-flex; color: var(--c); font-family: var(--font-head); font-size: 12px; font-weight: 900; letter-spacing: .08em; text-transform: uppercase; margin-bottom: 8px; }
+    .lane-head h3 { margin: 0 0 6px; color: #fff; font-size: 20px; line-height: 1.25; }
+    .lane-head p { margin: 0; color: rgba(255,255,255,.72); font-size: 13px; }
+    .lane-programs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+    .program-pill {
+      position: relative;
+      padding: 18px;
+      border-radius: 20px;
+      background: #fff;
+      border: 1px solid rgba(2,43,104,.08);
+      box-shadow: 0 8px 22px rgba(2,43,104,.045);
+      transition: transform .22s ease, box-shadow .22s ease;
+    }
+    .program-pill:hover { transform: translateY(-3px); box-shadow: 0 16px 34px rgba(2,43,104,.08); }
+    .program-pill::before {
+      content: '';
+      position: absolute;
+      left: 18px;
+      top: 18px;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--c);
+    }
+    .program-pill h4 { margin: 0 0 8px 18px; color: var(--navy); font-size: 15px; line-height: 1.3; }
+    .program-pill p { margin: 0; color: var(--muted); font-size: 12.8px; line-height: 1.5; }
+    .program-pill .meta { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+    .program-pill .meta span { display: inline-flex; padding: 5px 8px; border-radius: 999px; background: rgba(2,43,104,.05); color: #526073; font-family: var(--font-head); font-size: 10.5px; font-weight: 800; }
+
+    .featured-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+    .featured-card {
+      position: relative;
+      min-height: 360px;
+      border-radius: 28px;
+      overflow: hidden;
+      padding: 26px;
+      color: #fff;
+      background:
+        linear-gradient(180deg, rgba(2,43,104,.18), rgba(2,43,104,.90)),
+        radial-gradient(circle at 80% 10%, rgba(var(--rgb),.32), transparent 32%),
+        linear-gradient(135deg, var(--navy), #071f49);
+      box-shadow: var(--shadow-strong);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .featured-card::before {
+      content: '';
+      position: absolute;
+      inset: 18px;
+      border: 1px dashed rgba(255,255,255,.14);
+      border-radius: 22px;
+      pointer-events: none;
+    }
+    .featured-card > * { position: relative; z-index: 1; }
+    .featured-card .tag {
+      display: inline-flex;
+      align-self: flex-start;
+      padding: 7px 11px;
+      border-radius: 999px;
+      background: rgba(255,255,255,.12);
+      border: 1px solid rgba(255,255,255,.14);
+      color: var(--gold);
+      font-family: var(--font-head);
+      font-size: 11px;
+      font-weight: 900;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+    }
+    .featured-card h3 { color: #fff; margin: 0 0 10px; font-size: 25px; line-height: 1.18; }
+    .featured-card p { color: rgba(255,255,255,.78); margin: 0 0 20px; font-size: 14px; }
+    .featured-card .btn { align-self: flex-start; padding: 11px 18px; font-size: 13px; }
+
+    .decision-shell { display: grid; grid-template-columns: minmax(0,.9fr) minmax(0,1.1fr); gap: 30px; align-items: start; }
+    .decision-intro {
+      position: sticky;
+      top: 96px;
+      padding: 34px;
+      border-radius: 30px;
+      background: #fff;
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow);
+    }
+    .decision-intro h2 { margin: 0 0 12px; color: var(--navy); font-size: clamp(28px,3.4vw,42px); line-height: 1.15; }
+    .decision-intro p { margin: 0 0 20px; color: var(--muted); }
+    .decision-list { display: grid; gap: 12px; }
+    .decision-row {
+      display: grid;
+      grid-template-columns: 1fr 1.05fr auto;
+      gap: 14px;
+      align-items: center;
+      padding: 18px;
+      border-radius: 22px;
+      background: #fff;
+      border: 1px solid rgba(2,43,104,.08);
+      box-shadow: 0 8px 22px rgba(2,43,104,.045);
+    }
+    .decision-row .need { display: flex; gap: 12px; align-items: flex-start; }
+    .decision-row .dot { flex: 0 0 auto; width: 34px; height: 34px; border-radius: 13px; background: rgba(var(--rgb),.14); color: var(--c); display: grid; place-items: center; font-family: var(--font-head); font-weight: 900; font-size: 13px; }
+    .decision-row b { display: block; color: var(--navy); font-family: var(--font-head); font-size: 15px; line-height: 1.35; }
+    .decision-row span { display: block; color: var(--muted); font-size: 12.8px; margin-top: 2px; }
+    .decision-row .recommend { color: var(--charcoal); font-size: 13.5px; }
+    .decision-row .recommend strong { color: var(--navy); font-family: var(--font-head); }
+    .decision-row .arrow { width: 34px; height: 34px; border-radius: 50%; background: var(--navy); color: #fff; display: grid; place-items: center; font-family: var(--font-head); font-weight: 900; }
+
+    .architecture-shell {
+      display: grid;
+      grid-template-columns: minmax(0,1.1fr) minmax(320px,.9fr);
+      gap: 30px;
+      align-items: stretch;
+    }
+    .architecture-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 16px; }
+    .architecture-card {
+      position: relative;
+      padding: 24px;
+      border-radius: 24px;
+      background: #fff;
+      border: 1px solid rgba(2,43,104,.08);
+      box-shadow: 0 10px 26px rgba(2,43,104,.05);
+      overflow: hidden;
+    }
+    .architecture-card::after { content:''; position:absolute; right:-26px; top:-26px; width:86px; height:86px; border-radius:50%; background:rgba(var(--rgb),.14); }
+    .architecture-card .num { display:inline-flex; width:44px; height:44px; border-radius:15px; align-items:center; justify-content:center; background:rgba(var(--rgb),.14); color:var(--c); font-family:var(--font-head); font-weight:900; margin-bottom:14px; }
+    .architecture-card h3 { margin:0 0 8px; color:var(--navy); font-size:19px; }
+    .architecture-card p { margin:0; color:var(--muted); font-size:13.5px; }
+    .architecture-note {
+      padding: 34px;
+      border-radius: 30px;
+      background: linear-gradient(180deg, var(--navy), var(--navy-2));
+      color: #fff;
+      box-shadow: var(--shadow-strong);
+    }
+    .architecture-note h3 { color:#fff; margin:0 0 12px; font-size:28px; line-height:1.2; }
+    .architecture-note p { color:rgba(255,255,255,.76); margin:0 0 18px; }
+    .architecture-note ul { list-style:none; padding:0; margin:0; display:grid; gap:10px; }
+    .architecture-note li { display:flex; gap:10px; color:rgba(255,255,255,.88); font-size:13.5px; }
+    .architecture-note li::before { content:'✓'; color:var(--gold); font-weight:900; }
+
+    .link-board {
+      border-radius: 30px;
+      overflow: hidden;
+      background: #fff;
+      border: 1px solid rgba(2,43,104,.08);
+      box-shadow: var(--shadow);
+    }
+    .link-board__head {
+      padding: 30px;
+      background: linear-gradient(135deg, rgba(94,159,84,.12), rgba(225,157,2,.10));
+      border-bottom: 1px solid rgba(2,43,104,.08);
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 24px;
+    }
+    .link-board__head h2 { margin:0; color:var(--navy); font-size:30px; line-height:1.2; }
+    .link-board__head p { margin:0; color:var(--muted); max-width:520px; }
+    .link-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); }
+    .link-card { padding:24px; border-right:1px solid rgba(2,43,104,.08); border-bottom:1px solid rgba(2,43,104,.08); }
+    .link-card:nth-child(4n) { border-right:0; }
+    .link-card b { display:block; color:var(--navy); font-family:var(--font-head); font-size:15px; line-height:1.35; margin-bottom:8px; }
+    .link-card span { display:block; color:var(--muted); font-size:12.5px; margin-bottom:12px; }
+    .link-card a { color:var(--bamboo); font-family:var(--font-head); font-size:12.5px; font-weight:900; }
+
+    .cta-section { background: linear-gradient(180deg, var(--warm-white) 0, var(--warm-white) 52%, var(--navy) 52%, var(--navy) 100%); }
+    .cta-banner {
+      position: relative;
+      overflow: hidden;
+      border-radius: 30px;
+      padding: 56px;
+      background:
+        radial-gradient(circle at 88% 16%, rgba(225,157,2,.26), transparent 28%),
+        linear-gradient(180deg, var(--navy), #061f4b);
+      color: #fff;
+      box-shadow: var(--shadow-strong);
+    }
+    .cta-banner::before { content:''; position:absolute; inset:18px; border:1px solid rgba(255,255,255,.12); border-radius:24px; pointer-events:none; }
+    .cta-grid { position:relative; z-index:1; display:grid; grid-template-columns:minmax(0,.78fr) minmax(0,1.22fr); gap:34px; align-items:start; }
+    .cta-copy h2 { margin:0 0 12px; color:#fff; font-size:clamp(28px,3.6vw,44px); line-height:1.15; }
+    .cta-copy p { margin:0 0 18px; color:rgba(255,255,255,.76); }
+    .cta-copy .callout { padding:16px; border-radius:18px; background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.12); color:rgba(255,255,255,.88); font-family:var(--font-head); font-size:13px; font-weight:800; }
+    .consult-form { display:grid; gap:14px; text-align:left; }
+    .consult-form__grid { display:grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap:14px; }
+    .form-field { display:flex; flex-direction:column; gap:7px; }
+    .form-field--full { grid-column:1 / -1; }
+    .form-field label { color:rgba(255,255,255,.86); font-family:var(--font-head); font-size:12px; font-weight:800; letter-spacing:.02em; }
+    .form-field input, .form-field textarea, .form-field select {
+      width:100%; border:1px solid rgba(255,255,255,.18); border-radius:12px; padding:13px 14px;
+      background:rgba(255,255,255,.10); color:#fff; font-family:var(--font-body); font-size:14px; outline:none;
+      transition:border-color .2s ease, background .2s ease, box-shadow .2s ease;
+    }
+    .form-field textarea { min-height:110px; resize:vertical; }
+    .form-field input::placeholder, .form-field textarea::placeholder { color:rgba(255,255,255,.52); }
+    .form-field select option { color: var(--charcoal); }
+    .form-field input:focus, .form-field textarea:focus, .form-field select:focus { border-color:rgba(225,157,2,.8); background:rgba(255,255,255,.14); box-shadow:0 0 0 3px rgba(225,157,2,.13); }
+    .consult-actions { display:grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap:14px; align-items:start; margin-top:4px; }
+    .consult-actions .btn { width:100%; min-height:48px; }
+    .call-box { display:grid; gap:7px; text-align:center; }
+    .call-number { color:rgba(255,255,255,.78); font-family:var(--font-head); font-size:13px; font-weight:800; letter-spacing:.02em; }
+
+    /* Footer: mound & bamboo roots */
+    .mound-wrap { position: relative; line-height: 0; }
+    .mound-wrap svg { width: 100%; height: auto; display: block; }
+    footer { background: var(--navy); color: rgba(255,255,255,.70); margin-top: -1px; }
+    .footer-inner { max-width: 1120px; margin: 0 auto; padding: 8px 28px 48px; display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr; gap: 40px; }
+    .footer-brand .brand-name { color:#fff; font-family:var(--font-head); font-size:20px; font-weight:800; letter-spacing:.02em; }
+    .footer-brand .brand-tag { margin-top:12px; max-width:300px; font-size:13.5px; }
+    .socials { display:flex; gap:12px; margin-top:20px; }
+    .socials a { width:36px; height:36px; border-radius:50%; border:1px solid rgba(255,255,255,.25); display:flex; align-items:center; justify-content:center; color:rgba(255,255,255,.9); font-family:var(--font-head); font-size:13px; font-weight:700; transition:all .2s; }
+    .socials a:hover { border-color:#fff; color:#fff; transform:translateY(-2px); }
+    .fcol h4 { color:var(--bamboo); font-family:var(--font-head); font-size:13px; font-weight:800; letter-spacing:.06em; text-transform:uppercase; margin:0 0 20px; }
+    .fcol ul { list-style:none; padding:0; margin:0; }
+    .fcol li { margin-bottom:12px; font-size:14px; }
+    .fcol a { color:inherit; transition:color .2s; }
+    .fcol a:hover { color:#fff; }
+    .value-strip { border-top:1px solid rgba(255,255,255,.10); }
+    .value-strip-inner { max-width:1120px; margin:0 auto; padding:20px 28px; display:flex; justify-content:center; gap:56px; flex-wrap:wrap; }
+    .value-item { display:flex; align-items:center; gap:10px; color:rgba(255,255,255,.9); font-family:var(--font-head); font-size:13.5px; font-weight:700; }
+    .value-item .dot { width:6px; height:6px; border-radius:50%; background:var(--gold); }
+    .copyright { text-align:center; padding:20px; color:rgba(255,255,255,.35); font-size:12px; }
+    .root path { stroke-dasharray: 220; stroke-dashoffset: 220; animation: grow 1.8s ease-out forwards; }
+    .root path:nth-child(2) { animation-delay: .05s; }
+    .root path:nth-child(3) { animation-delay: .15s; }
+    .root path:nth-child(4) { animation-delay: .1s; }
+    .root path:nth-child(5) { animation-delay: .2s; }
+    .root path:nth-child(6) { animation-delay: .15s; }
+    @keyframes grow { to { stroke-dashoffset: 0; } }
+
+    /* Responsive */
+    @media (max-width: 980px) {
+      .nav-links { display: none; }
+      .nav-toggle { display: block; }
+      .ecosystem-hero__grid, .belief-shell, .decision-shell, .architecture-shell, .cta-grid { grid-template-columns: 1fr; }
+      .compass-map { min-height: 620px; }
+      .hero-trust-bar { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .journey-lane { grid-template-columns: 1fr; }
+      .lane-programs, .featured-grid, .architecture-grid { grid-template-columns: repeat(2, minmax(0,1fr)); }
+      .decision-intro { position: static; }
+      .decision-row { grid-template-columns: 1fr; }
+      .link-grid { grid-template-columns: repeat(2, minmax(0,1fr)); }
+      .link-card:nth-child(2n) { border-right: 0; }
+      .link-card:nth-child(4n) { border-right: 0; }
+      .footer-inner { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 720px) {
+      .wrap { padding: 0 18px; }
+      .section-pad { padding: 64px 0; }
+      .ecosystem-hero { padding: 72px 0 58px; }
+      .ecosystem-hero__grid { gap: 34px; }
+      .hero-trust-bar, .belief-grid, .lane-programs, .featured-grid, .architecture-grid, .link-grid, .consult-form__grid, .consult-actions { grid-template-columns: 1fr; }
+      .compass-map { min-height: 760px; padding: 22px; }
+      .compass-core { width: 174px; min-height: 174px; }
+      .compass-node { width: min(100%, 220px); }
+      .compass-node--parents { left: 16px; top: 24px; }
+      .compass-node--children { right: 16px; top: 188px; }
+      .compass-node--talent { right: 16px; bottom: 178px; }
+      .compass-node--adult { left: 16px; bottom: 42px; }
+      .map-legend { display: none; }
+      .link-board__head { display: block; }
+      .cta-banner { padding: 34px 22px; }
+      .footer-inner { grid-template-columns: 1fr; }
+      .value-strip-inner { gap: 18px; }
+    }
+  
+
+    /* ==========================================================================
+      CONTACT / CONSULTATION PAGE EXTENSIONS
+    ========================================================================== */
+    .contact-page .hero-title { max-width: 780px; }
+    .contact-hero {
+      position: relative;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 18% 20%, rgba(225, 157, 2, .18), transparent 28%),
+        radial-gradient(circle at 88% 18%, rgba(94, 159, 84, .16), transparent 30%),
+        linear-gradient(180deg, var(--navy), #063777 82%);
+      color: #fff;
+      padding: 96px 0 82px;
+    }
+    .contact-hero::before {
+      content: '';
+      position: absolute;
+      inset: auto -90px -180px auto;
+      width: 420px;
+      height: 420px;
+      border-radius: 999px;
+      background: rgba(225,157,2,.16);
+      pointer-events: none;
+    }
+    .contact-hero h1 {
+      margin: 0;
+      color: #fff;
+      font-size: clamp(40px, 6vw, 70px);
+      line-height: 1.04;
+      letter-spacing: -.045em;
+    }
+    .contact-hero .lead {
+      max-width: 670px;
+      margin: 18px 0 0;
+      color: rgba(255,255,255,.78);
+      font-size: 17px;
+    }
+    .hero-actions { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 12px; }
+    .contact-hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(320px, .95fr);
+      gap: 36px;
+      align-items: center;
+      position: relative;
+      z-index: 1;
+    }
+    .contact-compass {
+      position: relative;
+      min-height: 420px;
+      border-radius: 32px;
+      background: rgba(255,255,255,.08);
+      border: 1px solid rgba(255,255,255,.14);
+      box-shadow: 0 26px 70px rgba(0,0,0,.22);
+      overflow: hidden;
+      display: grid;
+      place-items: center;
+      padding: 32px;
+    }
+    .contact-compass::before,
+    .contact-compass::after {
+      content: '';
+      position: absolute;
+      border-radius: 50%;
+      border: 1px dashed rgba(255,255,255,.16);
+      pointer-events: none;
+    }
+    .contact-compass::before { width: 330px; height: 330px; }
+    .contact-compass::after { width: 230px; height: 230px; }
+    .compass-core {
+      position: relative;
+      z-index: 2;
+      width: 170px;
+      height: 170px;
+      border-radius: 50%;
+      background: #fff;
+      color: var(--navy);
+      display: grid;
+      place-items: center;
+      text-align: center;
+      box-shadow: 0 18px 40px rgba(0,0,0,.2);
+      padding: 22px;
+      font-family: var(--font-head);
+      font-weight: 900;
+      line-height: 1.25;
+    }
+    .compass-node {
+      position: absolute;
+      z-index: 2;
+      max-width: 150px;
+      padding: 12px 14px;
+      border-radius: 18px;
+      background: rgba(255,255,255,.92);
+      color: var(--navy);
+      border: 1px solid rgba(255,255,255,.28);
+      font-family: var(--font-head);
+      font-size: 12px;
+      font-weight: 800;
+      line-height: 1.35;
+      box-shadow: 0 12px 28px rgba(0,0,0,.16);
+    }
+    .compass-node span { display: block; margin-top: 3px; color: #657186; font-family: var(--font-body); font-size: 11.5px; font-weight: 700; }
+    .node-parent { left: 22px; top: 60px; }
+    .node-youth { right: 22px; top: 74px; }
+    .node-adult { left: 44px; bottom: 58px; }
+    .node-partner { right: 38px; bottom: 52px; }
+
+    .route-panel {
+      margin-top: -38px;
+      position: relative;
+      z-index: 4;
+    }
+    .route-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .route-card {
+      padding: 22px;
+      border-radius: 24px;
+      background: #fff;
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow);
+      min-height: 210px;
+      display: flex;
+      flex-direction: column;
+    }
+    .route-card .route-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 48px;
+      height: 48px;
+      border-radius: 17px;
+      background: rgba(var(--accent-rgb), .14);
+      color: var(--accent);
+      font-family: var(--font-head);
+      font-weight: 900;
+      margin-bottom: 14px;
+    }
+    .route-card h3 { margin: 0 0 8px; color: var(--navy); font-size: 18px; line-height: 1.32; }
+    .route-card p { margin: 0 0 16px; color: var(--muted); font-size: 13.5px; flex: 1; }
+    .route-link { color: var(--navy); font-family: var(--font-head); font-weight: 800; font-size: 13px; }
+
+    .contact-layout {
+      display: grid;
+      grid-template-columns: minmax(0, .82fr) minmax(360px, 1.18fr);
+      gap: 28px;
+      align-items: start;
+    }
+    .contact-info-card {
+      position: sticky;
+      top: 96px;
+      padding: 32px;
+      border-radius: 30px;
+      background: linear-gradient(180deg, var(--navy), #063777);
+      color: #fff;
+      box-shadow: var(--shadow-strong);
+      overflow: hidden;
+    }
+    .contact-info-card::after {
+      content: '';
+      position: absolute;
+      right: -70px;
+      bottom: -70px;
+      width: 210px;
+      height: 210px;
+      border-radius: 50%;
+      background: rgba(225, 157, 2, .18);
+      pointer-events: none;
+    }
+    .contact-info-card > * { position: relative; z-index: 1; }
+    .contact-info-card h2 { margin: 0 0 12px; color: #fff; font-size: 30px; }
+    .contact-info-card p { margin: 0 0 24px; color: rgba(255,255,255,.76); }
+    .contact-methods { display: grid; gap: 12px; }
+    .contact-method {
+      display: flex;
+      gap: 12px;
+      padding: 14px;
+      border-radius: 18px;
+      background: rgba(255,255,255,.09);
+      border: 1px solid rgba(255,255,255,.12);
+    }
+    .contact-method b { display: block; color: #fff; font-family: var(--font-head); font-size: 13.5px; }
+    .contact-method span, .contact-method a { display: block; color: rgba(255,255,255,.78); font-size: 13px; margin-top: 2px; }
+    .method-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--gold);
+      flex: 0 0 auto;
+      margin-top: 7px;
+    }
+    .contact-note {
+      margin-top: 18px;
+      padding: 16px;
+      border-radius: 18px;
+      background: rgba(94,159,84,.16);
+      border: 1px solid rgba(94,159,84,.26);
+      color: rgba(255,255,255,.86) !important;
+      font-size: 13.5px;
+    }
+
+    .routing-steps {
+      display: grid;
+      gap: 12px;
+      margin-top: 24px;
+    }
+    .routing-step {
+      display: grid;
+      grid-template-columns: 46px 1fr;
+      gap: 14px;
+      align-items: start;
+      padding: 18px;
+      border-radius: 20px;
+      background: #fff;
+      border: 1px solid var(--line);
+      box-shadow: 0 10px 26px rgba(2,43,104,.05);
+    }
+    .routing-step .num {
+      width: 42px;
+      height: 42px;
+      border-radius: 15px;
+      background: rgba(var(--accent-rgb), .14);
+      color: var(--accent);
+      display: grid;
+      place-items: center;
+      font-family: var(--font-head);
+      font-weight: 900;
+    }
+    .routing-step h3 { margin: 0 0 4px; color: var(--navy); font-size: 16px; }
+    .routing-step p { margin: 0; color: var(--muted); font-size: 13.5px; }
+
+    .contact-form-card {
+      padding: 32px;
+      border-radius: 30px;
+      background: #fff;
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow);
+    }
+    .contact-form-card h2 { margin: 0 0 10px; color: var(--navy); font-size: 30px; }
+    .contact-form-card > p { margin: 0 0 24px; color: var(--muted); }
+    .main-form { display: grid; gap: 16px; }
+    .main-form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .main-form .form-field label { color: var(--navy); font-size: 12.5px; font-weight: 800; }
+    .main-form .form-field input,
+    .main-form .form-field textarea,
+    .main-form .form-field select {
+      width: 100%;
+      border: 1px solid rgba(2,43,104,.12);
+      border-radius: 14px;
+      padding: 13px 14px;
+      background: var(--warm-white);
+      color: var(--charcoal);
+      font-family: var(--font-body);
+      font-size: 14px;
+      outline: none;
+      transition: border-color .2s, box-shadow .2s, background .2s;
+    }
+    .main-form .form-field textarea { min-height: 128px; resize: vertical; }
+    .main-form .form-field input:focus,
+    .main-form .form-field textarea:focus,
+    .main-form .form-field select:focus {
+      border-color: rgba(238,67,11,.55);
+      background: #fff;
+      box-shadow: 0 0 0 4px rgba(238,67,11,.08);
+    }
+    .consent-box {
+      padding: 16px 18px;
+      border-radius: 18px;
+      background: rgba(2,43,104,.05);
+      border: 1px solid rgba(2,43,104,.08);
+      color: #657186;
+      font-size: 13px;
+    }
+    .form-submit-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 14px; align-items: center; }
+    .form-submit-row .btn { justify-content: center; min-height: 50px; }
+    .submit-note { color: #657186; font-size: 12.5px; }
+
+    .path-board {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+    .path-card {
+      padding: 24px;
+      border-radius: 24px;
+      background: #fff;
+      border: 1px solid var(--line);
+      box-shadow: 0 10px 28px rgba(2,43,104,.05);
+    }
+    .path-card .label {
+      display: inline-flex;
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: rgba(var(--accent-rgb), .12);
+      color: var(--accent);
+      font-family: var(--font-head);
+      font-size: 11px;
+      font-weight: 900;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+    .path-card h3 { margin: 0 0 8px; color: var(--navy); font-size: 20px; }
+    .path-card p { margin: 0 0 16px; color: var(--muted); font-size: 13.5px; }
+    .path-card ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+    .path-card li { display: flex; gap: 8px; color: #657186; font-size: 13px; }
+    .path-card li::before { content: '✓'; color: var(--bamboo); font-weight: 900; flex: 0 0 auto; }
+
+    .faq-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .faq-card {
+      padding: 24px;
+      border-radius: 22px;
+      background: #fff;
+      border: 1px solid var(--line);
+      box-shadow: 0 10px 28px rgba(2,43,104,.05);
+    }
+    .faq-card h3 { margin: 0 0 8px; color: var(--navy); font-size: 17px; }
+    .faq-card p { margin: 0; color: var(--muted); font-size: 13.5px; }
+
+    @media (max-width: 980px) {
+      .contact-hero-grid, .contact-layout { grid-template-columns: 1fr; }
+      .route-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .path-board { grid-template-columns: 1fr; }
+      .contact-info-card { position: relative; top: auto; }
+    }
+    @media (max-width: 720px) {
+      .contact-hero { padding: 72px 0 70px; }
+      .route-grid, .faq-grid, .main-form-grid { grid-template-columns: 1fr; }
+      .contact-compass { min-height: 500px; }
+      .node-parent { left: 16px; top: 36px; }
+      .node-youth { right: 16px; top: 118px; }
+      .node-adult { left: 20px; bottom: 118px; }
+      .node-partner { right: 18px; bottom: 34px; }
+      .form-submit-row { grid-template-columns: 1fr; }
+    }
+
+  /* ==========================================================================
+   SITE MENU SYNC - Master Navigation
+   ========================================================================== */
+.site-header .brand {
+  flex: 0 0 auto;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 1 1 auto;
+}
+
+.nav-links .menu-root,
+.nav-links .submenu {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.nav-links .menu-root {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.nav-links .has-submenu {
+  position: relative;
+}
+
+.nav-links .menu-root > li > a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+
+.nav-links .has-submenu > a::before {
+  content: '';
+  width: 5px;
+  height: 5px;
+  border-right: 1.6px solid currentColor;
+  border-bottom: 1.6px solid currentColor;
+  transform: rotate(45deg) translateY(-2px);
+  order: 2;
+  opacity: 0.72;
+}
+
+.nav-links .submenu {
+  position: absolute;
+  top: calc(100% + 16px);
+  left: 50%;
+  transform: translateX(-50%) translateY(8px);
+  min-width: 250px;
+  display: grid;
+  gap: 4px;
+  padding: 10px;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.98);
+  border: 1px solid rgba(2, 43, 104, 0.08);
+  box-shadow: 0 18px 42px rgba(2, 43, 104, 0.14);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity .18s ease, transform .18s ease, visibility .18s ease;
+}
+
+.nav-links .has-submenu:hover .submenu,
+.nav-links .has-submenu:focus-within .submenu {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translateX(-50%) translateY(0);
+}
+
+.nav-links .submenu::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -18px;
+  height: 18px;
+}
+
+.nav-links .submenu a {
+  display: flex;
+  align-items: center;
+  padding: 11px 12px;
+  border-radius: 12px;
+  color: #526073;
+  font-size: 13.5px;
+  font-weight: 700;
+  line-height: 1.25;
+  transition: background .18s ease, color .18s ease, transform .18s ease;
+}
+
+.nav-links .submenu a:hover,
+.nav-links .submenu a.active {
+  color: var(--navy);
+  background: rgba(94, 159, 84, 0.10);
+  transform: translateX(2px);
+}
+
+.nav-links .submenu a::after {
+  display: none;
+}
+
+.nav-links .menu-root > li > a.active,
+.nav-links .menu-root > li > a.is-current-parent {
+  color: var(--navy);
+  font-weight: 800;
+}
+
+.nav-right .nav-cta.is-active {
+  box-shadow: 0 0 0 3px rgba(238, 67, 11, 0.16), 0 2px 8px rgba(238, 67, 11, 0.2);
+}
+
+@media (max-width: 1040px) {
+  .header-inner {
+    gap: 18px;
+  }
+
+  .nav-links .menu-root {
+    gap: 18px;
+  }
+
+  .nav-links a {
+    font-size: 13.5px;
+  }
+
+  .nav-cta {
+    padding-inline: 16px;
+  }
+}
+
+@media (max-width: 760px) {
+  .header-inner {
+    position: relative;
+  }
+
+  .nav-toggle {
+    display: block;
+  }
+
+  .nav-links {
+    display: none;
+  }
+
+  .nav-links.is-open {
+    display: block;
+    position: absolute;
+    top: calc(100% + 10px);
+    left: 18px;
+    right: 18px;
+    padding: 14px;
+    border-radius: 20px;
+    background: rgba(255, 255, 255, 0.99);
+    border: 1px solid rgba(2, 43, 104, 0.08);
+    box-shadow: 0 18px 42px rgba(2, 43, 104, 0.14);
+  }
+
+  .nav-links .menu-root {
+    display: grid;
+    gap: 6px;
+  }
+
+  .nav-links .menu-root > li > a {
+    width: 100%;
+    justify-content: space-between;
+    padding: 11px 12px;
+    border-radius: 14px;
+    background: rgba(2, 43, 104, 0.035);
+  }
+
+  .nav-links .menu-root > li > a::after {
+    display: none;
+  }
+
+  .nav-links .submenu {
+    position: static;
+    min-width: 0;
+    padding: 6px 0 4px 14px;
+    border: 0;
+    box-shadow: none;
+    background: transparent;
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: none;
+  }
+
+  .nav-links .submenu::before {
+    display: none;
+  }
+
+  .nav-links .submenu a {
+    padding: 9px 10px;
+    background: transparent;
+  }
+
+  .nav-cta {
+    display: none;
+  }
+}
+  </style>
+  <script>
+  (function () {
+    var toggle = document.querySelector('.nav-toggle');
+    var nav = document.querySelector('#siteNav');
+    if (!toggle || !nav) return;
+
+    toggle.addEventListener('click', function () {
+      var open = nav.classList.toggle('is-open');
+      toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+      toggle.textContent = open ? '×' : '☰';
+    });
+  })();
+</script>
+</head>
+
+<body>
+
+<header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html" aria-label="Captain Gen - Trang chủ">
+        <img src="https://w.ladicdn.com/6735a4a10379230012cbc2c1/icon-17-20250516044523-0wc2q.png" alt="Captain Gen">
+      </a>
+      <nav class="nav-links" id="siteNav" aria-label="Điều hướng chính">
+        <ul class="menu-root">
+          <li class="has-submenu">
+            <a href="gioi-thieu-captain-gen.html">Captain Gen</a>
+            <ul class="submenu" aria-label="Về Captain Gen">
+              <li><a href="gioi-thieu-captain-gen.html">Giới thiệu Captain Gen</a></li>
+              <li><a href="ban-co-van.html">Ban cố vấn</a></li>
+              <li><a href="chuyen-gia-trainer.html">Chuyên gia &amp; Trainer</a></li>
+              <li><a href="doi-ngu-nhan-su-van-hoa.html">Nhân sự &amp; Văn hóa</a></li>
+            </ul>
+          </li>
+          <li><a href="phat-trien-nhan-tai.html">Phát triển Nhân tài</a></li>
+          <li class="has-submenu">
+            <a href="he-sinh-thai-chuong-trinh.html">Hệ sinh thái Nhân Tài</a>
+            <ul class="submenu" aria-label="Chương trình">
+              <li><a href="hanh-phuc-tu-than.html">Hạnh phúc Tự thân</a></li>
+              <li><a href="dinh-huong-nghe-nghiep.html">Định hướng nghề nghiệp</a></li>
+              <li><a href="nhan-so-hoc.html">Nhân số học</a></li>
+            </ul>
+          </li>
+        </ul>
+      </nav>
+      <div class="nav-right">
+        <a class="nav-cta" href="lien-he-dang-ky-tu-van.html">Liên hệ tư vấn →</a>
+        <button class="nav-toggle" aria-label="Mở menu" aria-controls="siteNav" aria-expanded="false">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="contact">
+    <section class="contact-hero" id="home">
+      <div class="wrap contact-hero-grid">
+        <div>
+          <span class="eyebrow text-gold">Liên hệ & đăng ký tư vấn</span>
+          <h1>Chọn đúng hành trình cho con, cho gia đình và cho chính mình.</h1>
+          <p class="lead">Mỗi người đến với Captain Gen ở một điểm bắt đầu khác nhau. Trang này giúp đội ngũ lắng nghe nhu cầu, phân loại lộ trình phù hợp và hẹn buổi tư vấn đầu tiên một cách rõ ràng.</p>
+          <div class="hero-actions">
+            <a class="btn btn-orange" href="#form">Điền thông tin tư vấn</a>
+            <a class="btn btn-outline-white" href="tel:0907950482">Gọi hotline</a>
+          </div>
+          <div class="hero-trust-bar">
+            <div class="hero-trust-item"><b>01</b><span>Lắng nghe nhu cầu</span></div>
+            <div class="hero-trust-item"><b>02</b><span>Phân loại hành trình</span></div>
+            <div class="hero-trust-item"><b>03</b><span>Gợi ý lộ trình</span></div>
+            <div class="hero-trust-item"><b>04</b><span>Hẹn tư vấn phù hợp</span></div>
+          </div>
+        </div>
+
+        <div class="contact-compass" aria-label="La bàn chọn hành trình Captain Gen">
+          <div class="compass-core">La bàn<br>hành trình<br>Captain Gen</div>
+          <div class="compass-node node-parent">Phụ huynh<span>Hiểu con, đồng hành đúng cách</span></div>
+          <div class="compass-node node-youth">Học sinh / sinh viên<span>Định hướng, năng lực, bản lĩnh</span></div>
+          <div class="compass-node node-adult">Người trưởng thành<span>Hạnh phúc tự thân, nội lực</span></div>
+          <div class="compass-node node-partner">Đối tác / trường học<span>Kết nối, workshop, chương trình</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="route-panel">
+      <div class="wrap">
+        <div class="route-grid">
+          <a class="route-card" style="--accent:#EE430B;--accent-rgb:238,67,11" href="#form">
+            <span class="route-icon">01</span>
+            <h3>Tôi là phụ huynh</h3>
+            <p>Cần hiểu con sâu hơn, định hướng cho con, hoặc tìm một chương trình phát triển phù hợp.</p>
+            <span class="route-link">Chọn nhu cầu này →</span>
+          </a>
+          <a class="route-card" style="--accent:#5E9F54;--accent-rgb:94,159,84" href="#form">
+            <span class="route-icon">02</span>
+            <h3>Tôi là học sinh / sinh viên</h3>
+            <p>Cần khám phá bản thân, định hướng nghề nghiệp, rèn bản lĩnh và năng lực tương lai.</p>
+            <span class="route-link">Chọn nhu cầu này →</span>
+          </a>
+          <a class="route-card" style="--accent:#E19D02;--accent-rgb:225,157,2" href="#form">
+            <span class="route-icon">03</span>
+            <h3>Tôi là người trưởng thành</h3>
+            <p>Cần quay về nội tâm, làm rõ mục đích sống, rèn năng lực hạnh phúc tự thân.</p>
+            <span class="route-link">Chọn nhu cầu này →</span>
+          </a>
+          <a class="route-card" style="--accent:#73A0E7;--accent-rgb:115,160,231" href="#form">
+            <span class="route-icon">04</span>
+            <h3>Tôi muốn hợp tác</h3>
+            <p>Cần kết nối workshop, chương trình giáo dục, hoạt động cộng đồng hoặc hợp tác tổ chức.</p>
+            <span class="route-link">Chọn nhu cầu này →</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-pad bg-warm-white">
+      <div class="wrap contact-layout">
+        <aside class="contact-info-card">
+          <span class="eyebrow text-gold">Thông tin liên hệ</span>
+          <h2>Kết nối với Captain Gen</h2>
+          <p>Đội ngũ sẽ tiếp nhận thông tin và phản hồi theo nhu cầu tư vấn phù hợp nhất.</p>
+          <div class="contact-methods">
+            <div class="contact-method"><span class="method-dot"></span><div><b>Hotline</b><a href="tel:0907950482">0907 95 04 82</a></div></div>
+            <div class="contact-method"><span class="method-dot"></span><div><b>Email</b><a href="mailto:Captaingen.edu@gmail.com">Captaingen.edu@gmail.com</a></div></div>
+            <div class="contact-method"><span class="method-dot"></span><div><b>Địa chỉ</b><span>74 Thích Minh Nguyệt, Phường Tân Sơn Hòa, TP.HCM</span></div></div>
+            <div class="contact-method"><span class="method-dot"></span><div><b>Website</b><a href="https://www.captaingen.vn/">www.captaingen.vn</a></div></div>
+          </div>
+          <p class="contact-note">Gợi ý triển khai WordPress: kết nối form này với Fluent Forms / Gravity Forms / WPForms, đồng thời gắn tag theo nhóm nhu cầu để đội tư vấn phân luồng nhanh.</p>
+
+          <div class="routing-steps">
+            <div class="routing-step" style="--accent:#EE430B;--accent-rgb:238,67,11"><span class="num">1</span><div><h3>Tiếp nhận</h3><p>Ghi nhận thông tin cá nhân, vai trò và bối cảnh hiện tại.</p></div></div>
+            <div class="routing-step" style="--accent:#5E9F54;--accent-rgb:94,159,84"><span class="num">2</span><div><h3>Phân loại</h3><p>Nhận diện tuyến phù hợp: phụ huynh, học viên, người trưởng thành hoặc đối tác.</p></div></div>
+            <div class="routing-step" style="--accent:#E19D02;--accent-rgb:225,157,2"><span class="num">3</span><div><h3>Gợi ý</h3><p>Đề xuất bước đầu: tư vấn, công cụ đánh giá, chương trình hoặc buổi trải nghiệm.</p></div></div>
+          </div>
+        </aside>
+
+        <div class="contact-form-card" id="form">
+          <span class="eyebrow">Form tư vấn</span>
+          <h2>Để lại thông tin của bạn</h2>
+          <p>Form này được thiết kế như form chính cho toàn website. Các landing page khác có thể dẫn người dùng về đây, kèm sẵn nhóm nhu cầu.</p>
+          <form class="main-form" action="#" method="post">
+            <div class="main-form-grid">
+              <div class="form-field">
+                <label for="name">Họ và tên</label>
+                <input id="name" name="name" type="text" placeholder="Ví dụ: Nguyễn Minh Anh" required>
+              </div>
+              <div class="form-field">
+                <label for="phone">Số điện thoại</label>
+                <input id="phone" name="phone" type="tel" placeholder="Ví dụ: 09xx xxx xxx" required>
+              </div>
+              <div class="form-field">
+                <label for="email">Email</label>
+                <input id="email" name="email" type="email" placeholder="email@example.com">
+              </div>
+              <div class="form-field">
+                <label for="role">Bạn đang là</label>
+                <select id="role" name="role" required>
+                  <option value="">Chọn vai trò</option>
+                  <option>Phụ huynh</option>
+                  <option>Học sinh / sinh viên</option>
+                  <option>Người trưởng thành</option>
+                  <option>Giáo viên / nhà trường</option>
+                  <option>Đối tác / tổ chức</option>
+                </select>
+              </div>
+              <div class="form-field">
+                <label for="program">Hành trình quan tâm</label>
+                <select id="program" name="program">
+                  <option value="">Chưa chắc, cần tư vấn chọn lộ trình</option>
+                  <option>Phát triển Nhân tài</option>
+                  <option>Hạnh phúc Tự thân</option>
+                  <option>Định hướng nghề nghiệp</option>
+                  <option>Kiến tạo tương lai cho con</option>
+                  <option>Captain Camp</option>
+                  <option>Sinh trắc vân tay / Nhân số học</option>
+                  <option>Workshop / hợp tác tổ chức</option>
+                </select>
+              </div>
+              <div class="form-field">
+                <label for="age">Độ tuổi người tham gia</label>
+                <input id="age" name="age" type="text" placeholder="Ví dụ: con 14 tuổi / sinh viên năm 2 / người trưởng thành">
+              </div>
+              <div class="form-field form-field--full">
+                <label for="need">Nhu cầu hiện tại</label>
+                <textarea id="need" name="need" placeholder="Hãy chia sẻ ngắn gọn điều bạn đang cần: hiểu con, định hướng nghề nghiệp, phát triển năng lực, hạnh phúc tự thân, hợp tác workshop..."></textarea>
+              </div>
+            </div>
+            <div class="consent-box">Bằng việc gửi thông tin, bạn đồng ý để Captain Gen liên hệ lại nhằm tư vấn đúng nhu cầu. Khi triển khai thật, phần này nên nối với chính sách bảo mật dữ liệu của website.</div>
+            <div class="form-submit-row">
+              <button class="btn btn-orange" type="submit">Gửi thông tin tư vấn</button>
+              <span class="submit-note">Form hiện là giao diện HTML tĩnh, cần kết nối backend/form plugin khi lên WordPress.</span>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-pad bg-tint">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="eyebrow">Chọn lộ trình nhanh</span>
+          <h2 class="section-title">Bạn có thể bắt đầu từ đâu?</h2>
+          <p class="lead-text">Trang liên hệ không chỉ thu lead, mà còn đóng vai trò phân luồng hành trình để đội tư vấn phản hồi đúng nhu cầu.</p>
+        </div>
+        <div class="path-board">
+          <article class="path-card" style="--accent:#EE430B;--accent-rgb:238,67,11">
+            <span class="label">Gia đình</span>
+            <h3>Phụ huynh muốn đồng hành cùng con</h3>
+            <p>Phù hợp khi gia đình cần hiểu con, định hướng tương lai hoặc tìm một lộ trình phát triển dài hạn.</p>
+            <ul>
+              <li>Kiến tạo tương lai cho con</li>
+              <li>Định hướng nghề nghiệp</li>
+              <li>Phát triển Nhân tài</li>
+            </ul>
+          </article>
+          <article class="path-card" style="--accent:#5E9F54;--accent-rgb:94,159,84">
+            <span class="label">Nhân tài trẻ</span>
+            <h3>Học sinh / sinh viên cần rõ mình</h3>
+            <p>Phù hợp khi người trẻ cần khám phá thế mạnh, rèn kỹ năng, xây bản lĩnh và phát triển năng lực tương lai.</p>
+            <ul>
+              <li>Định hướng nghề nghiệp</li>
+              <li>Kích hoạt / Khai mở Nhân tài</li>
+              <li>Captain Camp</li>
+            </ul>
+          </article>
+          <article class="path-card" style="--accent:#E19D02;--accent-rgb:225,157,2">
+            <span class="label">Nội tâm</span>
+            <h3>Người trưởng thành muốn chuyển hóa</h3>
+            <p>Phù hợp khi bạn muốn quay về bên trong, nhận diện bản thân và rèn năng lực hạnh phúc tự thân.</p>
+            <ul>
+              <li>Life Coach Hạnh phúc Tự thân</li>
+              <li>Thực hành tự thấu hiểu</li>
+              <li>Tư vấn / coaching cá nhân</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-pad bg-warm-white">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="eyebrow">Câu hỏi thường gặp</span>
+          <h2 class="section-title">Trước khi gửi form</h2>
+        </div>
+        <div class="faq-grid">
+          <article class="faq-card"><h3>Tôi chưa biết nên chọn chương trình nào thì sao?</h3><p>Hãy chọn “Chưa chắc, cần tư vấn chọn lộ trình”. Form được thiết kế để đội ngũ phân luồng dựa trên vai trò, độ tuổi và nhu cầu bạn chia sẻ.</p></article>
+          <article class="faq-card"><h3>Trang này có thay thế form ở các landing page không?</h3><p>Có thể dùng như form trung tâm. Các trang PTNT, Hạnh phúc tự thân, Hệ sinh thái có thể dẫn về trang này hoặc nhúng lại cùng cấu trúc form.</p></article>
+          <article class="faq-card"><h3>Khi đưa lên WordPress cần làm gì thêm?</h3><p>Cần gắn plugin form, email notification, CRM/Google Sheet, tracking conversion và các tag theo nhóm nhu cầu để chăm sóc sau tư vấn.</p></article>
+          <article class="faq-card"><h3>Có nên để hotline khác nhau ở các trang không?</h3><p>Nên thống nhất một hotline chính, trừ khi Captain Gen có nhiều đội tư vấn riêng. Nếu có nhiều số, nên phân loại rõ theo chương trình.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-pad bg-tint" id="consult">
+      <div class="wrap">
+        <div class="cta-banner">
+          <div class="cta-inner consult-inner">
+            <span class="eyebrow text-gold">Bắt đầu từ một cuộc trò chuyện đúng</span>
+            <h2 class="section-title" style="color:#fff">Một lộ trình phù hợp bắt đầu bằng việc lắng nghe đúng nhu cầu.</h2>
+            <p class="lead-text-h">Gửi thông tin hoặc gọi hotline để Captain Gen hỗ trợ bạn chọn điểm bắt đầu phù hợp nhất.</p>
+            <div class="hero-actions" style="justify-content:center">
+              <a class="btn btn-orange" href="#form">Điền form tư vấn</a>
+              <a class="btn btn-outline-white" href="tel:0907950482">Gọi 0907 95 04 82</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="mound-wrap" aria-hidden="true">
+    <svg viewBox="0 0 1440 160" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Mô đất và rễ tre">
+      <path d="M0 88 C220 132 370 40 560 82 C720 118 830 122 1010 76 C1190 30 1308 70 1440 44 L1440 160 L0 160 Z" fill="#022B68"></path>
+      <g class="root" transform="translate(720 58)" fill="none" stroke="#5E9F54" stroke-width="4" stroke-linecap="round" opacity="0.88">
+        <path d="M0 0 C-20 22 -24 46 -14 78"></path>
+        <path d="M0 0 C22 26 28 52 18 86"></path>
+        <path d="M0 14 C-46 34 -82 56 -116 92"></path>
+        <path d="M0 16 C48 34 88 60 126 98"></path>
+        <path d="M-4 36 C-20 50 -48 66 -74 78"></path>
+        <path d="M6 42 C28 54 48 70 70 92"></path>
+      </g>
+    </svg>
+  </div>
+
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <div class="brand-name">CAPTAIN GEN</div>
+        <div class="brand-tag">Đồng hành cùng gia đình Việt trên hành trình thấu hiểu, phát triển nhân tài và kiến tạo hạnh phúc tự thân.</div>
+        <div class="socials"><a href="#">f</a><a href="#">in</a><a href="#">yt</a></div>
+      </div>
+      <div class="fcol">
+        <h4>Về chúng tôi</h4>
+        <ul>
+          <li><a href="captain-gen-gioi-thieu-redesign.html">Giới thiệu</a></li>
+          <li><a href="captain-gen-ban-co-van-redesign.html">Ban cố vấn</a></li>
+          <li><a href="captain-gen-chuyen-gia-trainer-redesign.html">Chuyên gia & Trainer</a></li>
+        </ul>
+      </div>
+      <div class="fcol">
+        <h4>Chương trình</h4>
+        <ul>
+          <li><a href="captain-gen-phat-trien-nhan-tai-redesign.html">Phát triển Nhân tài</a></li>
+          <li><a href="captain-gen-hanh-phuc-tu-than-redesign.html">Hạnh phúc Tự thân</a></li>
+          <li><a href="captain-gen-he-sinh-thai-chuong-trinh-redesign.html">Hệ sinh thái chương trình</a></li>
+        </ul>
+      </div>
+      <div class="fcol">
+        <h4>Liên hệ</h4>
+        <ul>
+          <li>74 Thích Minh Nguyệt, P. Tân Sơn Hòa, TP.HCM</li>
+          <li>Email: Captaingen.edu@gmail.com</li>
+          <li>Hotline: 0907 95 04 82</li>
+        </ul>
+      </div>
+    </div>
+    <div class="value-strip">
+      <div class="value-strip-inner">
+        <div class="value-item"><span class="dot"></span>Thấu hiểu</div>
+        <div class="value-item"><span class="dot"></span>Đồng hành</div>
+        <div class="value-item"><span class="dot"></span>Chuyển hóa</div>
+        <div class="value-item"><span class="dot"></span>Hạnh phúc</div>
+      </div>
+    </div>
+    <div class="copyright">Captain Gen © All Rights Reserved</div>
+  </footer>
+</body>
+</html>

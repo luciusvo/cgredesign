@@ -1,0 +1,1452 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Ban cố vấn Captain Gen - Redesign Concept</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800;900&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    /* ==========================================================================
+      1. FOUNDATION LAYER - TOKENS
+      Master tokens inherited from Captain Gen index redesign
+    ========================================================================== */
+    :root {
+      --navy: #022B68;
+      --navy-2: #063777;
+      --orange: #EE430B;
+      --gold: #E19D02;
+      --soft-blue: #73A0E7;
+      --bamboo: #5E9F54;
+      --bamboo-dark: #3f783a;
+      --white: #FFFFFF;
+      --warm-white: #FFFDF7;
+      --warm-tint: #F8F4EA;
+      --tint: #F2F6FB;
+      --neutral: #F5F7FA;
+      --gray: #E9EDF2;
+      --charcoal: #24313F;
+      --muted: #5B6675;
+      --line: rgba(2, 43, 104, .09);
+      --shadow: 0 18px 52px rgba(2, 43, 104, .08);
+      --shadow-strong: 0 24px 64px rgba(2, 43, 104, .18);
+      --radius-xl: 30px;
+      --radius-l: 24px;
+      --radius-m: 16px;
+      --font-head: 'Inter', sans-serif;
+      --font-body: 'Open Sans', sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: var(--font-body);
+      color: var(--charcoal);
+      background: var(--warm-white);
+      -webkit-font-smoothing: antialiased;
+      line-height: 1.65;
+    }
+    h1, h2, h3, h4 { font-family: var(--font-head); text-wrap: balance; }
+    a { color: inherit; text-decoration: none; }
+    img, svg { display: block; max-width: 100%; }
+
+    /* ==========================================================================
+      2. UTILITIES & COMPOSITION - CUBEMO
+    ========================================================================== */
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+    .section-pad { padding: 84px 0; }
+    .bg-white { background: var(--warm-white); }
+    .bg-tint { background: var(--tint); }
+    .bg-neutral { background: var(--neutral); }
+    .bg-navy { background: var(--navy); color: var(--white); }
+    .bg-navy h1, .bg-navy h2, .bg-navy h3, .bg-navy h4 { color: var(--white); }
+    .text-gold { color: var(--gold) !important; }
+    .text-bamboo { color: var(--bamboo) !important; }
+    .lead-text { margin: 0; color: var(--muted); font-size: 16px; }
+    .lead-text-h { margin: 0; color: rgba(255,255,255,.76); font-size: 16px; }
+    .stack { display: flex; flex-direction: column; gap: var(--space, 1.5rem); }
+    .cluster { display: flex; flex-wrap: wrap; gap: var(--space, 1rem); align-items: center; }
+    .grid-l { display: grid; gap: var(--space, 1.5rem); grid-template-columns: repeat(auto-fit, minmax(min(var(--min-w, 18rem), 100%), 1fr)); }
+    .section-head { max-width: 720px; margin: 0 auto 44px; text-align: center; }
+    .section-title { margin: 0 0 14px; color: var(--navy); font-size: clamp(26px, 3vw, 36px); line-height: 1.22; font-weight: 800; }
+    .eyebrow {
+      display: inline-flex;
+      margin-bottom: 10px;
+      color: var(--bamboo);
+      font-family: var(--font-head);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+    }
+
+    /* ==========================================================================
+      3. BASE BLOCKS - HEADER, BUTTON, CARD, FOOTER
+    ========================================================================== */
+    header.site-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255,255,255,.98);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--gray);
+    }
+    .header-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 16px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+    .brand { display: inline-flex; align-items: center; color: var(--navy); }
+    .brand img { display: block; height: 44px; width: auto; }
+    .nav-links ul { list-style: none; margin: 0; padding: 0; }
+    .nav-links a {
+      position: relative;
+      padding: 6px 0;
+      color: #4a5768;
+      font-family: var(--font-head);
+      font-size: 14px;
+      font-weight: 600;
+      transition: color .2s ease;
+    }
+    .nav-links a:hover, .nav-links a.active { color: var(--navy); }
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      left: 50%;
+      bottom: -4px;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--orange);
+      transform: translateX(-50%) scale(0);
+      transition: transform .2s cubic-bezier(.34,1.56,.64,1);
+    }
+    .nav-links a:hover::after, .nav-links a.active::after { transform: translateX(-50%) scale(1); }
+    .nav-right { display: flex; align-items: center; gap: 18px; }
+    .nav-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 11px 22px;
+      border-radius: 8px;
+      background: var(--orange);
+      color: #fff;
+      box-shadow: 0 2px 8px rgba(238,67,11,.2);
+      font-family: var(--font-head);
+      font-size: 13.5px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .nav-toggle { display: none; border: 0; background: transparent; color: var(--navy); font-size: 22px; }
+
+    .btn {
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+      padding: 13px 26px;
+      border: 0;
+      border-radius: 8px;
+      cursor: pointer;
+      font-family: var(--font-head);
+      font-size: 14px;
+      font-weight: 700;
+      transition: transform .1s ease, opacity .2s ease, border-color .2s ease;
+    }
+    .btn:hover { opacity: .92; }
+    .btn:active { transform: scale(.98); }
+    .btn-orange { background: var(--orange); color: #fff; }
+    .btn-navy { background: var(--navy); color: #fff; }
+    .btn-outline { background: transparent; color: var(--navy); border: 1.5px solid var(--navy); }
+    .btn-outline-white { background: transparent; color: var(--white); border: 1.5px solid rgba(255,255,255,.5); }
+    .btn-outline-white:hover { border-color: #fff; }
+
+    .card {
+      height: 100%;
+      padding: 28px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-l);
+      background: #fff;
+      box-shadow: 0 10px 28px rgba(2,43,104,.05);
+      transition: transform .25s ease, box-shadow .25s ease;
+    }
+    .card:hover { transform: translateY(-4px); box-shadow: 0 18px 42px rgba(2,43,104,.10); }
+    .card h3, .card h4 { margin: 0 0 8px; color: var(--navy); }
+    .card p { margin: 0; color: var(--muted); font-size: 14px; }
+
+    /* ==========================================================================
+      4. PAGE SPECIFIC BLOCKS - ADVISORY TRUST PAGE
+    ========================================================================== */
+    .advisor-hero {
+      position: relative;
+      overflow: hidden;
+      padding: 92px 0 74px;
+      background:
+        radial-gradient(circle at 88% 18%, rgba(225,157,2,.24), transparent 28%),
+        radial-gradient(circle at 18% 92%, rgba(94,159,84,.20), transparent 28%),
+        linear-gradient(180deg, var(--navy) 0%, #052f70 100%);
+      color: #fff;
+    }
+    .advisor-hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255,255,255,.045) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.045) 1px, transparent 1px);
+      background-size: 42px 42px;
+      mask-image: linear-gradient(180deg, rgba(0,0,0,.9), transparent 88%);
+      pointer-events: none;
+    }
+    .advisor-hero__grid {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: minmax(0, 1.04fr) minmax(330px, .96fr);
+      gap: 42px;
+      align-items: center;
+    }
+    .advisor-hero h1 {
+      max-width: 720px;
+      margin: 0 0 18px;
+      color: #fff;
+      font-size: clamp(42px, 6vw, 68px);
+      line-height: 1.04;
+      letter-spacing: -.04em;
+      font-weight: 900;
+    }
+    .advisor-hero__actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
+    .advisor-trust-strip {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 28px;
+      max-width: 690px;
+    }
+    .advisor-trust-item {
+      padding: 15px 14px 14px;
+      border-radius: 16px;
+      background: rgba(255,255,255,.08);
+      border: 1px solid rgba(255,255,255,.12);
+      backdrop-filter: blur(6px);
+    }
+    .advisor-trust-item b {
+      display: block;
+      color: #fff;
+      font-family: var(--font-head);
+      font-size: 25px;
+      line-height: 1;
+      margin-bottom: 6px;
+    }
+    .advisor-trust-item span {
+      display: block;
+      color: rgba(255,255,255,.72);
+      font-size: 12px;
+      font-weight: 700;
+      line-height: 1.35;
+    }
+
+    .advisor-orbit {
+      position: relative;
+      min-height: 520px;
+      border-radius: 36px;
+      padding: 28px;
+      background: linear-gradient(135deg, rgba(255,255,255,.12), rgba(255,255,255,.035));
+      border: 1px solid rgba(255,255,255,.14);
+      box-shadow: 0 28px 68px rgba(0,0,0,.22);
+      overflow: hidden;
+      isolation: isolate;
+    }
+    .advisor-orbit::before {
+      content: '';
+      position: absolute;
+      width: 360px;
+      height: 360px;
+      border-radius: 50%;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      background: radial-gradient(circle, rgba(225,157,2,.26), rgba(94,159,84,.12) 42%, rgba(115,160,231,.10) 70%, transparent 72%);
+      z-index: -1;
+    }
+    .orbit-core {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      width: 210px;
+      min-height: 210px;
+      border-radius: 50%;
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      background: rgba(255,255,255,.94);
+      color: var(--navy);
+      box-shadow: 0 18px 44px rgba(0,0,0,.2);
+    }
+    .orbit-core b {
+      display: block;
+      font-family: var(--font-head);
+      font-size: 24px;
+      line-height: 1.1;
+      letter-spacing: -.02em;
+    }
+    .orbit-core span { margin-top: 8px; color: var(--muted); font-size: 12.5px; font-weight: 700; }
+    .orbit-node {
+      position: absolute;
+      width: 152px;
+      padding: 14px;
+      border-radius: 20px;
+      background: rgba(255,255,255,.10);
+      border: 1px solid rgba(255,255,255,.16);
+      color: rgba(255,255,255,.9);
+      backdrop-filter: blur(6px);
+      box-shadow: 0 12px 30px rgba(0,0,0,.14);
+    }
+    .orbit-node strong {
+      display: block;
+      color: #fff;
+      font-family: var(--font-head);
+      font-size: 13px;
+      margin-bottom: 3px;
+    }
+    .orbit-node span { display: block; color: rgba(255,255,255,.72); font-size: 11.5px; line-height: 1.38; }
+    .orbit-node--one { top: 42px; left: 36px; }
+    .orbit-node--two { top: 48px; right: 30px; }
+    .orbit-node--three { right: 24px; bottom: 74px; }
+    .orbit-node--four { left: 32px; bottom: 68px; }
+    .orbit-node--five { left: 50%; bottom: 18px; transform: translateX(-50%); }
+
+    .anchor-nav { margin-top: -28px; position: relative; z-index: 4; }
+    .anchor-card {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      padding: 14px;
+      border: 1px solid rgba(2,43,104,.08);
+      border-radius: 999px;
+      background: rgba(255,255,255,.96);
+      box-shadow: var(--shadow);
+    }
+    .anchor-card a {
+      padding: 8px 12px;
+      border-radius: 999px;
+      color: var(--navy);
+      font-family: var(--font-head);
+      font-size: 12.5px;
+      font-weight: 800;
+    }
+    .anchor-card a:hover { background: rgba(94,159,84,.10); color: var(--bamboo); }
+
+    .intro-panel {
+      display: grid;
+      grid-template-columns: minmax(0, .96fr) minmax(320px, 1.04fr);
+      gap: 32px;
+      align-items: stretch;
+    }
+    .intro-card-main {
+      position: relative;
+      overflow: hidden;
+      padding: 36px;
+      border-radius: var(--radius-xl);
+      background: linear-gradient(180deg, var(--navy), var(--navy-2));
+      color: #fff;
+      box-shadow: var(--shadow-strong);
+    }
+    .intro-card-main::after {
+      content: '';
+      position: absolute;
+      right: -70px;
+      top: -70px;
+      width: 190px;
+      height: 190px;
+      border-radius: 50%;
+      background: rgba(225,157,2,.20);
+    }
+    .intro-card-main h2 { margin: 0 0 14px; color: #fff; font-size: 32px; line-height: 1.22; }
+    .intro-card-main p { position: relative; z-index: 1; margin: 0 0 18px; color: rgba(255,255,255,.78); }
+    .intro-signature {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      gap: 10px;
+      margin-top: 22px;
+      list-style: none;
+      padding: 0;
+    }
+    .intro-signature li {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      color: rgba(255,255,255,.88);
+      font-family: var(--font-head);
+      font-size: 13.5px;
+      font-weight: 700;
+    }
+    .intro-signature li::before {
+      content: '';
+      width: 8px;
+      height: 8px;
+      margin-top: 8px;
+      border-radius: 50%;
+      background: var(--gold);
+      flex-shrink: 0;
+    }
+    .intro-proof-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    .intro-proof-card { padding: 24px; border-radius: 22px; background: #fff; border: 1px solid var(--line); box-shadow: 0 10px 28px rgba(2,43,104,.05); }
+    .intro-proof-card .mark {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 42px;
+      height: 42px;
+      border-radius: 15px;
+      margin-bottom: 14px;
+      background: rgba(var(--accent-rgb), .14);
+      color: var(--accent);
+      font-family: var(--font-head);
+      font-weight: 900;
+    }
+    .intro-proof-card h3 { margin: 0 0 7px; color: var(--navy); font-size: 17px; }
+    .intro-proof-card p { margin: 0; color: var(--muted); font-size: 13.5px; }
+
+    .domain-map {
+      position: relative;
+      overflow: hidden;
+      padding: 34px;
+      border-radius: var(--radius-xl);
+      background: linear-gradient(135deg, rgba(255,255,255,.92), rgba(242,246,251,.76));
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow);
+    }
+    .domain-map::before {
+      content: '';
+      position: absolute;
+      width: 460px;
+      height: 460px;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(225,157,2,.16), rgba(94,159,84,.10) 42%, rgba(115,160,231,.08) 68%, transparent 70%);
+      pointer-events: none;
+    }
+    .domain-grid {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+    .domain-card {
+      position: relative;
+      min-height: 220px;
+      padding: 26px;
+      border-radius: 24px;
+      background: rgba(255,255,255,.94);
+      border: 1px solid rgba(2,43,104,.08);
+      border-top: 4px solid var(--accent);
+      box-shadow: 0 10px 28px rgba(2,43,104,.06);
+      overflow: hidden;
+    }
+    .domain-card::after {
+      content: '';
+      position: absolute;
+      right: -34px;
+      top: -34px;
+      width: 110px;
+      height: 110px;
+      border-radius: 50%;
+      background: rgba(var(--accent-rgb), .12);
+    }
+    .domain-card .domain-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 46px;
+      height: 46px;
+      border-radius: 16px;
+      margin-bottom: 16px;
+      background: rgba(var(--accent-rgb), .14);
+      color: var(--accent);
+      font-family: var(--font-head);
+      font-size: 16px;
+      font-weight: 900;
+    }
+    .domain-card h3 { margin: 0 0 8px; color: var(--navy); font-size: 19px; }
+    .domain-card p { margin: 0; color: var(--muted); font-size: 13.8px; }
+
+    .advisor-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+    .advisor-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      min-height: 100%;
+      overflow: hidden;
+      border-radius: 28px;
+      background: #fff;
+      border: 1px solid rgba(2,43,104,.08);
+      box-shadow: 0 12px 32px rgba(2,43,104,.06);
+      transition: transform .25s ease, box-shadow .25s ease;
+    }
+    .advisor-card:hover { transform: translateY(-4px); box-shadow: 0 18px 44px rgba(2,43,104,.12); }
+    .advisor-card__top {
+      position: relative;
+      min-height: 190px;
+      padding: 22px;
+      background:
+        linear-gradient(180deg, rgba(2,43,104,.08), rgba(2,43,104,.84)),
+        radial-gradient(circle at 20% 20%, rgba(var(--accent-rgb), .42), transparent 30%),
+        linear-gradient(135deg, var(--navy), var(--accent));
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .advisor-avatar {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 74px;
+      height: 74px;
+      border-radius: 24px;
+      background: rgba(255,255,255,.92);
+      color: var(--navy);
+      font-family: var(--font-head);
+      font-size: 22px;
+      font-weight: 900;
+      box-shadow: 0 12px 28px rgba(0,0,0,.18);
+    }
+    .advisor-tag {
+      display: inline-flex;
+      align-self: flex-start;
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: rgba(255,255,255,.13);
+      border: 1px solid rgba(255,255,255,.18);
+      color: rgba(255,255,255,.94);
+      font-family: var(--font-head);
+      font-size: 10.5px;
+      font-weight: 900;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      backdrop-filter: blur(4px);
+    }
+    .advisor-card__body { padding: 24px; display: flex; flex-direction: column; flex: 1; }
+    .advisor-card h3 { margin: 0 0 6px; color: var(--navy); font-size: 21px; line-height: 1.2; }
+    .advisor-role { color: var(--bamboo); font-family: var(--font-head); font-weight: 800; font-size: 13px; line-height: 1.45; margin-bottom: 12px; }
+    .advisor-card p { margin: 0 0 16px; color: var(--muted); font-size: 13.8px; }
+    .advisor-list { display: grid; gap: 9px; list-style: none; padding: 0; margin: auto 0 0; }
+    .advisor-list li { display: flex; gap: 9px; align-items: flex-start; color: #526073; font-size: 12.8px; line-height: 1.42; }
+    .advisor-list li::before { content: '✓'; color: var(--gold); font-weight: 900; flex-shrink: 0; }
+
+    .governance-shell {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(300px, .9fr);
+      gap: 24px;
+      align-items: stretch;
+    }
+    .governance-roadmap {
+      display: grid;
+      gap: 16px;
+    }
+    .governance-step {
+      position: relative;
+      display: grid;
+      grid-template-columns: 56px 1fr;
+      gap: 16px;
+      padding: 24px;
+      border-radius: 24px;
+      background: #fff;
+      border: 1px solid rgba(2,43,104,.08);
+      box-shadow: 0 10px 28px rgba(2,43,104,.05);
+    }
+    .governance-step::before {
+      content: '';
+      position: absolute;
+      left: 50px;
+      top: 72px;
+      bottom: -18px;
+      width: 3px;
+      border-radius: 999px;
+      background: rgba(94,159,84,.24);
+    }
+    .governance-step:last-child::before { display: none; }
+    .governance-step .num {
+      position: relative;
+      z-index: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 52px;
+      height: 52px;
+      border-radius: 17px;
+      background: rgba(var(--accent-rgb), .14);
+      color: var(--accent);
+      font-family: var(--font-head);
+      font-weight: 900;
+    }
+    .governance-step h3 { margin: 0 0 6px; color: var(--navy); font-size: 18px; }
+    .governance-step p { margin: 0; color: var(--muted); font-size: 13.8px; }
+    .advisory-note {
+      position: relative;
+      overflow: hidden;
+      padding: 32px;
+      border-radius: 28px;
+      background: linear-gradient(180deg, var(--navy), var(--navy-2));
+      color: #fff;
+      box-shadow: var(--shadow-strong);
+    }
+    .advisory-note h3 { color: #fff; margin: 0 0 12px; font-size: 26px; line-height: 1.24; }
+    .advisory-note p { margin: 0 0 18px; color: rgba(255,255,255,.76); font-size: 14.5px; }
+    .note-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+    .note-chips span { padding: 8px 10px; border-radius: 999px; background: rgba(255,255,255,.10); border: 1px solid rgba(255,255,255,.12); color: rgba(255,255,255,.88); font-family: var(--font-head); font-size: 12px; font-weight: 800; }
+
+    .launch-section {
+      position: relative;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 90% 12%, rgba(225,157,2,.18), transparent 24%),
+        linear-gradient(180deg, var(--navy), #042b65);
+      color: #fff;
+    }
+    .launch-layout {
+      display: grid;
+      grid-template-columns: minmax(0, .9fr) minmax(340px, 1.1fr);
+      gap: 30px;
+      align-items: center;
+    }
+    .launch-copy h2 { margin: 0 0 14px; color: #fff; font-size: clamp(28px, 3vw, 38px); line-height: 1.22; }
+    .launch-copy p { margin: 0 0 18px; color: rgba(255,255,255,.76); }
+    .launch-card {
+      overflow: hidden;
+      border-radius: 30px;
+      background: rgba(255,255,255,.08);
+      border: 1px solid rgba(255,255,255,.14);
+      box-shadow: 0 22px 60px rgba(0,0,0,.18);
+    }
+    .launch-photo {
+      min-height: 300px;
+      background:
+        linear-gradient(180deg, rgba(2,43,104,.18), rgba(2,43,104,.88)),
+        radial-gradient(circle at 22% 24%, rgba(225,157,2,.32), transparent 28%),
+        radial-gradient(circle at 80% 16%, rgba(94,159,84,.34), transparent 25%),
+        linear-gradient(135deg, rgba(115,160,231,.38), rgba(2,43,104,.92));
+      display: grid;
+      place-items: center;
+      padding: 34px;
+      text-align: center;
+    }
+    .launch-photo strong {
+      max-width: 520px;
+      color: #fff;
+      font-family: var(--font-head);
+      font-size: 32px;
+      line-height: 1.18;
+      letter-spacing: -.03em;
+    }
+    .launch-meta {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1px;
+      background: rgba(255,255,255,.10);
+    }
+    .launch-meta div { padding: 16px; background: rgba(255,255,255,.08); }
+    .launch-meta b { display: block; color: #fff; font-family: var(--font-head); font-size: 14px; }
+    .launch-meta span { color: rgba(255,255,255,.66); font-size: 12px; }
+
+    .next-pages {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+    .next-card {
+      position: relative;
+      overflow: hidden;
+      padding: 28px;
+      border-radius: 26px;
+      background: #fff;
+      border: 1px solid rgba(2,43,104,.08);
+      box-shadow: 0 12px 32px rgba(2,43,104,.06);
+    }
+    .next-card::after { content: ''; position: absolute; right: -42px; top: -42px; width: 130px; height: 130px; border-radius: 50%; background: rgba(var(--accent-rgb), .12); }
+    .next-card h3 { position: relative; z-index: 1; margin: 0 0 8px; color: var(--navy); font-size: 22px; }
+    .next-card p { position: relative; z-index: 1; margin: 0 0 18px; color: var(--muted); font-size: 14px; }
+    .next-card a { position: relative; z-index: 1; color: var(--navy); font-family: var(--font-head); font-weight: 900; font-size: 13px; }
+
+    .cta-banner {
+      position: relative;
+      overflow: hidden;
+      border-radius: 30px;
+      padding: 64px 32px;
+      background: linear-gradient(180deg, var(--navy), var(--navy-2));
+      color: #fff;
+      text-align: center;
+    }
+    .cta-banner::before { content: ''; position: absolute; right: -80px; top: -80px; width: 220px; height: 220px; border-radius: 50%; background: rgba(225,157,2,.18); }
+    .cta-inner { position: relative; z-index: 1; max-width: 820px; margin: 0 auto; }
+    .cta-inner h2 { margin: 0 0 12px; color: #fff; font-size: clamp(28px, 4vw, 42px); line-height: 1.18; }
+    .cta-inner p { margin: 0 auto 26px; max-width: 660px; color: rgba(255,255,255,.76); }
+    .consult-form { display: grid; gap: 14px; margin-top: 18px; text-align: left; }
+    .consult-form__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    .form-field { display: flex; flex-direction: column; gap: 7px; }
+    .form-field--full { grid-column: 1 / -1; }
+    .form-field label { color: rgba(255,255,255,.86); font-family: var(--font-head); font-size: 12px; font-weight: 800; }
+    .form-field input, .form-field textarea {
+      width: 100%;
+      padding: 13px 14px;
+      border: 1px solid rgba(255,255,255,.18);
+      border-radius: 12px;
+      outline: none;
+      background: rgba(255,255,255,.10);
+      color: #fff;
+      font-family: var(--font-body);
+      font-size: 14px;
+    }
+    .form-field textarea { min-height: 110px; resize: vertical; }
+    .form-field input::placeholder, .form-field textarea::placeholder { color: rgba(255,255,255,.52); }
+    .consult-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; align-items: start; }
+    .consult-actions .btn { width: 100%; min-height: 48px; }
+    .call-box { display: grid; gap: 7px; text-align: center; }
+    .call-number { color: rgba(255,255,255,.78); font-family: var(--font-head); font-size: 13px; font-weight: 800; }
+
+    .mound-wrap { position: relative; line-height: 0; background: var(--warm-white); }
+    footer { margin-top: -1px; background: var(--navy); color: rgba(255,255,255,.70); }
+    .footer-inner { max-width: 1120px; margin: 0 auto; padding: 8px 28px 48px; display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr; gap: 40px; }
+    .footer-brand .brand-name { color: #fff; font-family: var(--font-head); font-size: 20px; font-weight: 800; letter-spacing: .02em; }
+    .footer-brand .brand-tag { max-width: 280px; margin-top: 12px; font-size: 13.5px; }
+    .socials { display: flex; gap: 12px; margin-top: 20px; }
+    .socials a { width: 36px; height: 36px; display: flex; align-items: center; justify-content: center; border-radius: 50%; border: 1px solid rgba(255,255,255,.25); color: rgba(255,255,255,.9); font-family: var(--font-head); font-size: 13px; font-weight: 700; }
+    .fcol h4 { margin: 0 0 20px; color: var(--bamboo); font-family: var(--font-head); font-size: 13px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; }
+    .fcol ul { list-style: none; margin: 0; padding: 0; }
+    .fcol li { margin-bottom: 12px; font-size: 14px; }
+    .fcol a:hover { color: #fff; }
+    .value-strip { border-top: 1px solid rgba(255,255,255,.10); }
+    .value-strip-inner { max-width: 1120px; margin: 0 auto; padding: 20px 28px; display: flex; justify-content: center; gap: 56px; flex-wrap: wrap; }
+    .value-item { display: flex; align-items: center; gap: 10px; color: rgba(255,255,255,.9); font-family: var(--font-head); font-size: 13.5px; font-weight: 700; }
+    .value-item .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--gold); }
+    .copyright { padding: 20px; text-align: center; color: rgba(255,255,255,.34); font-size: 12px; }
+
+    /* ==========================================================================
+      5. RESPONSIVE
+    ========================================================================== */
+    @media (max-width: 980px) {
+      .nav-links { display: none; }
+      .nav-toggle { display: inline-flex; }
+      .advisor-hero__grid, .intro-panel, .governance-shell, .launch-layout { grid-template-columns: 1fr; }
+      .advisor-orbit { min-height: 470px; }
+      .domain-grid, .advisor-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .footer-inner { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 720px) {
+      .wrap { padding: 0 18px; }
+      .section-pad { padding: 64px 0; }
+      .advisor-hero { padding: 68px 0 62px; }
+      .advisor-trust-strip, .intro-proof-grid, .domain-grid, .advisor-grid, .next-pages, .consult-form__grid, .consult-actions { grid-template-columns: 1fr; }
+      .anchor-card { border-radius: 22px; justify-content: flex-start; }
+      .advisor-orbit { min-height: auto; padding: 22px; display: grid; gap: 12px; }
+      .orbit-core, .orbit-node { position: static; transform: none; width: auto; min-height: 0; }
+      .orbit-core { border-radius: 24px; }
+      .launch-meta { grid-template-columns: 1fr; }
+      .footer-inner { grid-template-columns: 1fr; }
+      .value-strip-inner { gap: 18px; }
+    }
+  /* ==========================================================================
+   SITE MENU SYNC - Master Navigation
+   ========================================================================== */
+.site-header .brand {
+  flex: 0 0 auto;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 1 1 auto;
+}
+
+.nav-links .menu-root,
+.nav-links .submenu {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.nav-links .menu-root {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.nav-links .has-submenu {
+  position: relative;
+}
+
+.nav-links .menu-root > li > a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+
+.nav-links .has-submenu > a::before {
+  content: '';
+  width: 5px;
+  height: 5px;
+  border-right: 1.6px solid currentColor;
+  border-bottom: 1.6px solid currentColor;
+  transform: rotate(45deg) translateY(-2px);
+  order: 2;
+  opacity: 0.72;
+}
+
+.nav-links .submenu {
+  position: absolute;
+  top: calc(100% + 16px);
+  left: 50%;
+  transform: translateX(-50%) translateY(8px);
+  min-width: 250px;
+  display: grid;
+  gap: 4px;
+  padding: 10px;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.98);
+  border: 1px solid rgba(2, 43, 104, 0.08);
+  box-shadow: 0 18px 42px rgba(2, 43, 104, 0.14);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity .18s ease, transform .18s ease, visibility .18s ease;
+}
+
+.nav-links .has-submenu:hover .submenu,
+.nav-links .has-submenu:focus-within .submenu {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translateX(-50%) translateY(0);
+}
+
+.nav-links .submenu::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -18px;
+  height: 18px;
+}
+
+.nav-links .submenu a {
+  display: flex;
+  align-items: center;
+  padding: 11px 12px;
+  border-radius: 12px;
+  color: #526073;
+  font-size: 13.5px;
+  font-weight: 700;
+  line-height: 1.25;
+  transition: background .18s ease, color .18s ease, transform .18s ease;
+}
+
+.nav-links .submenu a:hover,
+.nav-links .submenu a.active {
+  color: var(--navy);
+  background: rgba(94, 159, 84, 0.10);
+  transform: translateX(2px);
+}
+
+.nav-links .submenu a::after {
+  display: none;
+}
+
+.nav-links .menu-root > li > a.active,
+.nav-links .menu-root > li > a.is-current-parent {
+  color: var(--navy);
+  font-weight: 800;
+}
+
+.nav-right .nav-cta.is-active {
+  box-shadow: 0 0 0 3px rgba(238, 67, 11, 0.16), 0 2px 8px rgba(238, 67, 11, 0.2);
+}
+
+@media (max-width: 1040px) {
+  .header-inner {
+    gap: 18px;
+  }
+
+  .nav-links .menu-root {
+    gap: 18px;
+  }
+
+  .nav-links a {
+    font-size: 13.5px;
+  }
+
+  .nav-cta {
+    padding-inline: 16px;
+  }
+}
+
+@media (max-width: 760px) {
+  .header-inner {
+    position: relative;
+  }
+
+  .nav-toggle {
+    display: block;
+  }
+
+  .nav-links {
+    display: none;
+  }
+
+  .nav-links.is-open {
+    display: block;
+    position: absolute;
+    top: calc(100% + 10px);
+    left: 18px;
+    right: 18px;
+    padding: 14px;
+    border-radius: 20px;
+    background: rgba(255, 255, 255, 0.99);
+    border: 1px solid rgba(2, 43, 104, 0.08);
+    box-shadow: 0 18px 42px rgba(2, 43, 104, 0.14);
+  }
+
+  .nav-links .menu-root {
+    display: grid;
+    gap: 6px;
+  }
+
+  .nav-links .menu-root > li > a {
+    width: 100%;
+    justify-content: space-between;
+    padding: 11px 12px;
+    border-radius: 14px;
+    background: rgba(2, 43, 104, 0.035);
+  }
+
+  .nav-links .menu-root > li > a::after {
+    display: none;
+  }
+
+  .nav-links .submenu {
+    position: static;
+    min-width: 0;
+    padding: 6px 0 4px 14px;
+    border: 0;
+    box-shadow: none;
+    background: transparent;
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: none;
+  }
+
+  .nav-links .submenu::before {
+    display: none;
+  }
+
+  .nav-links .submenu a {
+    padding: 9px 10px;
+    background: transparent;
+  }
+
+  .nav-cta {
+    display: none;
+  }
+}
+  </style>
+  <script>
+  (function () {
+    var toggle = document.querySelector('.nav-toggle');
+    var nav = document.querySelector('#siteNav');
+    if (!toggle || !nav) return;
+
+    toggle.addEventListener('click', function () {
+      var open = nav.classList.toggle('is-open');
+      toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+      toggle.textContent = open ? '×' : '☰';
+    });
+  })();
+</script>
+</head>
+
+<body>
+<header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html" aria-label="Captain Gen - Trang chủ">
+        <img src="https://w.ladicdn.com/6735a4a10379230012cbc2c1/icon-17-20250516044523-0wc2q.png" alt="Captain Gen">
+      </a>
+      <nav class="nav-links" id="siteNav" aria-label="Điều hướng chính">
+        <ul class="menu-root">
+          <li class="has-submenu">
+            <a href="gioi-thieu-captain-gen.html">Captain Gen</a>
+            <ul class="submenu" aria-label="Về Captain Gen">
+              <li><a href="gioi-thieu-captain-gen.html">Giới thiệu Captain Gen</a></li>
+              <li><a href="ban-co-van.html">Ban cố vấn</a></li>
+              <li><a href="chuyen-gia-trainer.html">Chuyên gia &amp; Trainer</a></li>
+              <li><a href="doi-ngu-nhan-su-van-hoa.html">Nhân sự &amp; Văn hóa</a></li>
+            </ul>
+          </li>
+          <li><a href="phat-trien-nhan-tai.html">Phát triển Nhân tài</a></li>
+          <li class="has-submenu">
+            <a href="he-sinh-thai-chuong-trinh.html">Hệ sinh thái Nhân Tài</a>
+            <ul class="submenu" aria-label="Chương trình">
+              <li><a href="hanh-phuc-tu-than.html">Hạnh phúc Tự thân</a></li>
+              <li><a href="dinh-huong-nghe-nghiep.html">Định hướng nghề nghiệp</a></li>
+              <li><a href="nhan-so-hoc.html">Nhân số học</a></li>
+            </ul>
+          </li>
+        </ul>
+      </nav>
+      <div class="nav-right">
+        <a class="nav-cta" href="lien-he-dang-ky-tu-van.html">Liên hệ tư vấn →</a>
+        <button class="nav-toggle" aria-label="Mở menu" aria-controls="siteNav" aria-expanded="false">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="home">
+    <section class="advisor-hero">
+      <div class="wrap advisor-hero__grid">
+        <div>
+          <span class="eyebrow text-gold">Ban cố vấn Captain Gen</span>
+          <h1>Những người giữ chuẩn cho hành trình phát triển.</h1>
+          <p class="lead-text-h">Ban cố vấn là tầng bảo chứng chiến lược cho Captain Gen: đồng hành chuẩn hóa doanh nghiệp, hoàn thiện sản phẩm, mở rộng nguồn lực và giúp các chương trình giáo dục gia đình phát triển bền vững hơn.</p>
+          <div class="advisor-hero__actions">
+            <a class="btn btn-orange" href="#advisors">Gặp Ban cố vấn</a>
+            <a class="btn btn-outline-white" href="#governance">Xem vai trò cố vấn</a>
+          </div>
+          <div class="advisor-trust-strip" aria-label="Dấu ấn Ban cố vấn">
+            <div class="advisor-trust-item"><b>19.6</b><span>Lễ ra mắt Ban cố vấn Captain Gen năm 2022</span></div>
+            <div class="advisor-trust-item"><b>6</b><span>gương mặt cố vấn trong nhiều lĩnh vực</span></div>
+            <div class="advisor-trust-item"><b>BW</b><span>Nguồn lực đồng hành từ Business Wonder</span></div>
+          </div>
+        </div>
+
+        <aside class="advisor-orbit" aria-label="Bản đồ năng lực cố vấn">
+          <div class="orbit-core">
+            <b>Advisory Board</b>
+            <span>Chiến lược · Pháp lý · Tài chính · Huấn luyện · IP</span>
+          </div>
+          <div class="orbit-node orbit-node--one"><strong>Chiến lược thương hiệu</strong><span>Định vị, truyền thông, thị trường.</span></div>
+          <div class="orbit-node orbit-node--two"><strong>Pháp lý doanh nghiệp</strong><span>Quy trình, tái cấu trúc, pháp lý vận hành.</span></div>
+          <div class="orbit-node orbit-node--three"><strong>Tài chính & quản trị</strong><span>Dòng tiền, vốn, setup mô hình.</span></div>
+          <div class="orbit-node orbit-node--four"><strong>Huấn luyện truyền cảm hứng</strong><span>Giọng nói, ngôn ngữ, năng lượng đội ngũ.</span></div>
+          <div class="orbit-node orbit-node--five"><strong>Tài sản trí tuệ</strong><span>Nhận diện, bảo hộ, khai thác tài sản vô hình.</span></div>
+        </aside>
+      </div>
+    </section>
+
+    <div class="wrap anchor-nav" aria-label="Điều hướng trong trang">
+      <div class="anchor-card">
+        <a href="#meaning">Ý nghĩa</a>
+        <a href="#domains">Năng lực cố vấn</a>
+        <a href="#advisors">Thành viên</a>
+        <a href="#governance">Cơ chế đồng hành</a>
+        <a href="#launch">Dấu mốc</a>
+        <a href="#next">Liên kết hệ sinh thái</a>
+      </div>
+    </div>
+
+    <section id="meaning" class="section-pad bg-white">
+      <div class="wrap intro-panel">
+        <article class="intro-card-main">
+          <span class="eyebrow text-gold">Không chỉ là danh sách chuyên gia</span>
+          <h2>Ban cố vấn là “la bàn chuẩn” cho một tổ chức giáo dục đồng hành.</h2>
+          <p>Với Captain Gen, cố vấn không chỉ tạo thêm uy tín bên ngoài. Tầng cố vấn giúp tổ chức soi lại chiến lược, kiểm tra chất lượng vận hành, hoàn thiện chương trình và giữ lời hứa nhân văn khi mở rộng.</p>
+          <p>Sự hợp tác với Business Wonder được xem như một chu kỳ phát triển mới: Captain Gen có thêm kinh nghiệm, chuyên môn, nguồn lực và sự đồng hành sát sao để chuẩn hóa bộ máy và tạo ra những chương trình đồng hành có giá trị cho cộng đồng.</p>
+          <ul class="intro-signature">
+            <li>Giữ trục chiến lược khi Captain Gen mở rộng hệ sinh thái.</li>
+            <li>Bổ sung năng lực chuyên môn mà đội ngũ vận hành nội bộ không nên tự ôm hết.</li>
+            <li>Biến tri thức chuyên gia thành chuẩn mực sản phẩm, đào tạo và vận hành.</li>
+          </ul>
+        </article>
+
+        <div class="intro-proof-grid">
+          <article class="intro-proof-card" style="--accent:#5E9F54;--accent-rgb:94,159,84;">
+            <div class="mark">01</div>
+            <h3>Chuẩn hóa tổ chức</h3>
+            <p>Cố vấn giúp Captain Gen củng cố cấu trúc doanh nghiệp, quy trình và năng lực vận hành khi tăng quy mô.</p>
+          </article>
+          <article class="intro-proof-card" style="--accent:#E19D02;--accent-rgb:225,157,2;">
+            <div class="mark">02</div>
+            <h3>Hoàn thiện sản phẩm</h3>
+            <p>Các chương trình đồng hành được soi chiếu từ chiến lược, pháp lý, tài chính, truyền thông và trải nghiệm học viên.</p>
+          </article>
+          <article class="intro-proof-card" style="--accent:#73A0E7;--accent-rgb:115,160,231;">
+            <div class="mark">03</div>
+            <h3>Mở rộng nguồn lực</h3>
+            <p>Ban cố vấn kết nối Captain Gen với kinh nghiệm thực chiến, hệ sinh thái doanh nghiệp và mạng lưới chuyên môn rộng hơn.</p>
+          </article>
+          <article class="intro-proof-card" style="--accent:#EE430B;--accent-rgb:238,67,11;">
+            <div class="mark">04</div>
+            <h3>Giữ giá trị nhân văn</h3>
+            <p>Khi phát triển nhanh, tổ chức cần một tầng tham vấn để không đánh mất mục tiêu đồng hành gia đình hạnh phúc.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="domains" class="section-pad bg-tint">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="eyebrow">Kiến trúc năng lực</span>
+          <h2 class="section-title">5 mảng cố vấn tạo thành lớp bảo chứng cho Captain Gen.</h2>
+          <p class="lead-text">Thay vì trình bày từng profile rời rạc, trang Ban cố vấn nên cho người xem thấy mỗi cố vấn đang đóng góp vào một lớp năng lực khác nhau của hệ sinh thái.</p>
+        </div>
+        <div class="domain-map">
+          <div class="domain-grid">
+            <article class="domain-card" style="--accent:#5E9F54;--accent-rgb:94,159,84;">
+              <div class="domain-icon">01</div>
+              <h3>Chiến lược · Thương hiệu · Thị trường</h3>
+              <p>Giúp Captain Gen rõ định vị, rõ thông điệp, rõ cách phát triển nhãn hàng và truyền thông chuyên nghiệp.</p>
+            </article>
+            <article class="domain-card" style="--accent:#E19D02;--accent-rgb:225,157,2;">
+              <div class="domain-icon">02</div>
+              <h3>Phong thủy kinh tế · Năng lượng</h3>
+              <p>Bổ sung góc nhìn về không gian, năng lượng, văn hóa và chiến lược phát triển bền vững cho doanh nghiệp.</p>
+            </article>
+            <article class="domain-card" style="--accent:#73A0E7;--accent-rgb:115,160,231;">
+              <div class="domain-icon">03</div>
+              <h3>Pháp lý · Quy trình · Tái cấu trúc</h3>
+              <p>Đảm bảo các bước phát triển được đặt trong nền tảng pháp lý, quy trình và cấu trúc doanh nghiệp rõ ràng.</p>
+            </article>
+            <article class="domain-card" style="--accent:#EE430B;--accent-rgb:238,67,11;">
+              <div class="domain-icon">04</div>
+              <h3>Tài chính · Quản trị · Setup</h3>
+              <p>Giúp nhìn vào mô hình kinh doanh, dòng tiền, cơ cấu vốn, chính sách và năng lực quản trị dự án.</p>
+            </article>
+            <article class="domain-card" style="--accent:#3f783a;--accent-rgb:63,120,58;">
+              <div class="domain-icon">05</div>
+              <h3>Giọng nói · Ngôn ngữ · Huấn luyện</h3>
+              <p>Nâng cao năng lực truyền cảm hứng, đào tạo, bán hàng trên sân khấu và kết nối đội ngũ bằng ngôn ngữ.</p>
+            </article>
+            <article class="domain-card" style="--accent:#022B68;--accent-rgb:2,43,104;">
+              <div class="domain-icon">06</div>
+              <h3>Tài sản trí tuệ · Tài sản vô hình</h3>
+              <p>Giúp nhận diện, bảo vệ, khai thác và quản trị các tài sản tri thức quan trọng của hệ sinh thái Captain Gen.</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="advisors" class="section-pad bg-white">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="eyebrow">Thành viên Ban cố vấn</span>
+          <h2 class="section-title">Những gương mặt đồng hành ở tầng chiến lược.</h2>
+          <p class="lead-text">Mỗi profile được thiết kế như một “trust card”: ngắn gọn, dễ scan, làm rõ vai trò và vùng chuyên môn thay vì dàn trải toàn bộ tiểu sử.</p>
+        </div>
+
+        <div class="advisor-grid">
+          <article class="advisor-card" style="--accent:#5E9F54;--accent-rgb:94,159,84;">
+            <div class="advisor-card__top">
+              <div class="advisor-avatar">HB</div>
+              <span class="advisor-tag">Strategy · Brand</span>
+            </div>
+            <div class="advisor-card__body">
+              <h3>Mrs. Helen - Bình Minh</h3>
+              <div class="advisor-role">Chủ tịch HĐQT Công ty CP Business Wonder</div>
+              <p>Cố vấn phát triển về chiến lược, truyền thông, thương hiệu và thị trường; đồng hành phát triển nhãn hàng, hình ảnh thương hiệu và truyền thông chuyên nghiệp.</p>
+              <ul class="advisor-list">
+                <li>Cố vấn chiến lược, thương hiệu và thị trường.</li>
+                <li>Cố vấn hình ảnh thương hiệu cho doanh nghiệp.</li>
+                <li>Đào tạo truyền thông, tâm lý và hành vi khách hàng.</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="advisor-card" style="--accent:#E19D02;--accent-rgb:225,157,2;">
+            <div class="advisor-card__top">
+              <div class="advisor-avatar">LL</div>
+              <span class="advisor-tag">Economic Feng Shui</span>
+            </div>
+            <div class="advisor-card__body">
+              <h3>Mr. Lưu Long</h3>
+              <div class="advisor-role">Phong thủy gia kinh tế</div>
+              <p>Đồng hành trong các góc nhìn về phong thủy kinh tế, chiến lược phát triển và năng lượng sinh học; từng tham gia tư vấn cho nhiều dự án và tổ chức.</p>
+              <ul class="advisor-list">
+                <li>Đạt giải nhất Shark Tank Bất Động Sản, gọi vốn thành công 80 tỷ VNĐ.</li>
+                <li>Cố vấn phong thủy cho các dự án bất động sản lớn.</li>
+                <li>Trainer năng lượng sinh học cho hơn 1000 người Việt Nam.</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="advisor-card" style="--accent:#73A0E7;--accent-rgb:115,160,231;">
+            <div class="advisor-card__top">
+              <div class="advisor-avatar">HM</div>
+              <span class="advisor-tag">Legal · Process</span>
+            </div>
+            <div class="advisor-card__body">
+              <h3>Mrs. Thái Thị Huỳnh Mai</h3>
+              <div class="advisor-role">Chuyên gia Tư vấn & Đào tạo Pháp lý doanh nghiệp</div>
+              <p>Phụ trách tư vấn pháp lý, tái cấu trúc doanh nghiệp, hỗ trợ quy trình và giám sát thực thi quy trình trong doanh nghiệp.</p>
+              <ul class="advisor-list">
+                <li>Trưởng phòng Nghiệp vụ Văn phòng Luật sư Thái Dương, chi nhánh TP.HCM.</li>
+                <li>Giám đốc pháp lý công ty Business Wonder.</li>
+                <li>Cử nhân Luật, Cử nhân Kinh tế Đối ngoại, chứng chỉ đào tạo nghề luật sư.</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="advisor-card" style="--accent:#EE430B;--accent-rgb:238,67,11;">
+            <div class="advisor-card__top">
+              <div class="advisor-avatar">MB</div>
+              <span class="advisor-tag">Finance · Governance</span>
+            </div>
+            <div class="advisor-card__body">
+              <h3>Mrs. Mary Bùi</h3>
+              <div class="advisor-role">Tổng giám đốc Công ty Cố vấn khởi nghiệp Việt Nam</div>
+              <p>Cố vấn trong lĩnh vực tài chính, kế toán, chiến lược, quản trị; hỗ trợ doanh nghiệp phân tích dự án, dòng tiền, mô hình và chính sách kinh doanh.</p>
+              <ul class="advisor-list">
+                <li>Cố vấn chiến lược, quản trị và setup doanh nghiệp.</li>
+                <li>Cố vấn cơ cấu vốn, tái cấu trúc doanh nghiệp.</li>
+                <li>Ươm tạo, gia tốc dự án và hỗ trợ gọi vốn.</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="advisor-card" style="--accent:#3f783a;--accent-rgb:63,120,58;">
+            <div class="advisor-card__top">
+              <div class="advisor-avatar">TD</div>
+              <span class="advisor-tag">Voice · Inspiration</span>
+            </div>
+            <div class="advisor-card__body">
+              <h3>Mr. Đặng Tiến Dũng</h3>
+              <div class="advisor-role">Chuyên gia huấn luyện Giọng nói · Ngôn ngữ truyền cảm hứng</div>
+              <p>Đồng hành trong đào tạo kỹ năng mềm, ngôn ngữ, giọng nói, bán hàng trên sân khấu và truyền động lực cho đội ngũ.</p>
+              <ul class="advisor-list">
+                <li>Top 10 Siêu thủ lĩnh VTV6.</li>
+                <li>Host show bán hàng trên SCTV5, Hà Nội Cap.</li>
+                <li>Đào tạo và huấn luyện hơn 30.000 học viên.</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="advisor-card" style="--accent:#022B68;--accent-rgb:2,43,104;">
+            <div class="advisor-card__top">
+              <div class="advisor-avatar">TN</div>
+              <span class="advisor-tag">IP Assets</span>
+            </div>
+            <div class="advisor-card__body">
+              <h3>Mrs. Nguyễn Thị Tuyết Nhung</h3>
+              <div class="advisor-role">Chuyên viên Tư vấn & Đào tạo Quản trị tài sản trí tuệ</div>
+              <p>Chuyên tổ chức đào tạo, tư vấn nhận diện, tra cứu, phân tích và xây dựng quản trị tài sản trí tuệ cho cá nhân, doanh nghiệp và hệ sinh thái khởi nghiệp.</p>
+              <ul class="advisor-list">
+                <li>Quản trị tài sản trí tuệ và tài sản vô hình.</li>
+                <li>Tư vấn nhãn hiệu, sáng chế, kiểu dáng, quyền tác giả.</li>
+                <li>Kinh nghiệm triển khai dịch vụ sở hữu trí tuệ hơn 8 năm.</li>
+              </ul>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="governance" class="section-pad bg-neutral">
+      <div class="wrap governance-shell">
+        <div>
+          <span class="eyebrow">Cơ chế đồng hành</span>
+          <h2 class="section-title">Từ cố vấn cá nhân đến hệ thống bảo chứng tổ chức.</h2>
+          <p class="lead-text">Trang này nên giúp phụ huynh, đối tác và đội ngũ nội bộ hiểu rằng Ban cố vấn không chỉ “đứng tên”, mà là một lớp tham vấn cho các quyết định phát triển dài hạn.</p>
+          <div class="governance-roadmap" style="margin-top: 28px;">
+            <article class="governance-step" style="--accent:#5E9F54;--accent-rgb:94,159,84;">
+              <div class="num">01</div>
+              <div><h3>Soi chiến lược</h3><p>Kiểm tra định vị, thị trường, mô hình phát triển và cách Captain Gen mở rộng hệ sinh thái.</p></div>
+            </article>
+            <article class="governance-step" style="--accent:#E19D02;--accent-rgb:225,157,2;">
+              <div class="num">02</div>
+              <div><h3>Chuẩn hóa vận hành</h3><p>Góp ý về quy trình, pháp lý, tài chính, tài sản trí tuệ và cấu trúc quản trị để tổ chức phát triển bền.</p></div>
+            </article>
+            <article class="governance-step" style="--accent:#73A0E7;--accent-rgb:115,160,231;">
+              <div class="num">03</div>
+              <div><h3>Nâng chất lượng sản phẩm</h3><p>Đưa góc nhìn chuyên môn vào chương trình, đào tạo, truyền thông và trải nghiệm của phụ huynh/học viên.</p></div>
+            </article>
+            <article class="governance-step" style="--accent:#EE430B;--accent-rgb:238,67,11;">
+              <div class="num">04</div>
+              <div><h3>Mở rộng nguồn lực</h3><p>Kết nối nguồn lực chuyên gia, doanh nghiệp, dự án và cộng đồng để Captain Gen tạo tác động rộng hơn.</p></div>
+            </article>
+          </div>
+        </div>
+        <aside class="advisory-note">
+          <span class="eyebrow text-gold">Trust Architecture</span>
+          <h3>Một trang Ban cố vấn tốt cần trả lời: “Vì sao chúng tôi có thể tin Captain Gen?”</h3>
+          <p>Bản redesign này ưu tiên trust flow: giới thiệu ý nghĩa, nhóm năng lực, profile cố vấn, cơ chế tham vấn, rồi dẫn sang Chuyên gia & Trainer để chứng minh năng lực triển khai.</p>
+          <p>Như vậy trang Ban cố vấn không bị biến thành danh sách CV dài, mà trở thành một phần trong kiến trúc niềm tin của website.</p>
+          <div class="note-chips">
+            <span>Uy tín</span><span>Chuẩn hóa</span><span>Chuyên môn</span><span>Nguồn lực</span><span>Đồng hành</span>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="launch" class="section-pad launch-section">
+      <div class="wrap launch-layout">
+        <div class="launch-copy">
+          <span class="eyebrow text-gold">Dấu mốc hợp tác</span>
+          <h2>Lễ ra mắt Ban cố vấn Captain Gen mở ra một chu kỳ phát triển mới.</h2>
+          <p>Trang gốc nhấn mạnh sự hợp tác giữa Công ty phát triển doanh nghiệp Business Wonder và Công ty TNHH Captain Gen, với kỳ vọng giúp Captain Gen chuẩn hóa bộ máy, phát triển sản phẩm và trao đi nhiều giá trị nhân văn hơn đến cộng đồng.</p>
+          <p>Trong redesign, dấu mốc này được thiết kế như một block “foundational moment”: vừa có tính sự kiện, vừa làm rõ lý do chiến lược của Ban cố vấn.</p>
+          <a class="btn btn-outline-white" href="#advisors">Xem thành viên cố vấn</a>
+        </div>
+        <article class="launch-card">
+          <div class="launch-photo">
+            <strong>Business Wonder × Captain Gen</strong>
+          </div>
+          <div class="launch-meta">
+            <div><b>Thời điểm</b><span>19.6.2022</span></div>
+            <div><b>Vai trò</b><span>Bổ nhiệm Ban cố vấn</span></div>
+            <div><b>Mục tiêu</b><span>Chuẩn hóa & phát triển</span></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="next" class="section-pad bg-white">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="eyebrow">Đi tiếp trong hệ sinh thái</span>
+          <h2 class="section-title">Từ cố vấn chiến lược đến người trực tiếp đồng hành.</h2>
+          <p class="lead-text">Sau trang Ban cố vấn, người xem nên được dẫn tiếp sang các trang chứng minh năng lực triển khai: Chuyên gia & Trainer, Phát triển nhân tài và Hạnh phúc tự thân.</p>
+        </div>
+        <div class="next-pages">
+          <article class="next-card" style="--accent:#5E9F54;--accent-rgb:94,159,84;">
+            <h3>Chuyên gia & Trainer</h3>
+            <p>Đội ngũ trực tiếp triển khai huấn luyện, tham vấn và đồng hành cùng phụ huynh, học viên, người trưởng thành.</p>
+            <a href="https://www.captaingen.vn/ban-chuyen-gia-trainer">Xem đội ngũ triển khai →</a>
+          </article>
+          <article class="next-card" style="--accent:#E19D02;--accent-rgb:225,157,2;">
+            <h3>Phát triển Nhân tài</h3>
+            <p>Flagship program dành cho bạn trẻ, đặt trọng tâm vào nhân cách, năng lực, bản lĩnh và định hướng phát triển.</p>
+            <a href="https://www.captaingen.vn/phat-trien-nhan-tai">Khám phá chương trình →</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="consult" class="section-pad bg-white">
+      <div class="wrap">
+        <div class="cta-banner">
+          <div class="cta-inner">
+            <span class="eyebrow text-gold">Kết nối Captain Gen</span>
+            <h2>Cần hiểu rõ hơn về đội ngũ đồng hành phía sau Captain Gen?</h2>
+            <p>Để lại thông tin để Captain Gen tư vấn hành trình phù hợp cho gia đình, con trẻ, bạn trẻ hoặc người trưởng thành đang muốn phát triển nội lực.</p>
+            <form class="consult-form" action="#" method="post">
+              <div class="consult-form__grid">
+                <div class="form-field">
+                  <label for="name">Họ và tên</label>
+                  <input id="name" name="name" type="text" placeholder="Nhập họ và tên">
+                </div>
+                <div class="form-field">
+                  <label for="phone">Số điện thoại</label>
+                  <input id="phone" name="phone" type="tel" placeholder="Nhập số điện thoại">
+                </div>
+                <div class="form-field">
+                  <label for="need">Nhu cầu quan tâm</label>
+                  <input id="need" name="need" type="text" placeholder="VD: PTNT, Hạnh phúc tự thân, tư vấn gia đình">
+                </div>
+                <div class="form-field">
+                  <label for="email">Email</label>
+                  <input id="email" name="email" type="email" placeholder="Email nếu có">
+                </div>
+                <div class="form-field form-field--full">
+                  <label for="message">Điều bạn muốn chia sẻ</label>
+                  <textarea id="message" name="message" placeholder="Bạn đang tìm kiếm sự đồng hành nào?"></textarea>
+                </div>
+              </div>
+              <div class="consult-actions">
+                <button class="btn btn-orange" type="submit">Gửi thông tin tư vấn</button>
+                <div class="call-box">
+                  <span class="call-number">Hotline: 0967 77 41 82</span>
+                  <a class="btn btn-outline-white" href="tel:0967774182">Gọi Captain Gen</a>
+                </div>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="mound-wrap" aria-hidden="true">
+    <svg viewBox="0 0 1440 120" preserveAspectRatio="none">
+      <path d="M0,76 C260,118 470,28 720,66 C960,102 1130,76 1440,20 L1440,120 L0,120 Z" fill="#022B68"></path>
+      <g fill="none" stroke="#5E9F54" stroke-width="4" stroke-linecap="round" opacity=".58">
+        <path d="M720 70 C680 86 646 98 610 112"></path>
+        <path d="M720 70 C760 88 802 98 842 112"></path>
+        <path d="M720 70 C710 94 700 108 686 120"></path>
+        <path d="M720 70 C734 94 750 108 770 120"></path>
+      </g>
+      <circle cx="720" cy="70" fill="#E19D02" r="6"></circle>
+    </svg>
+  </div>
+
+  <footer>
+    <div class="footer-inner">
+      <div class="fcol footer-brand">
+        <div class="brand-name">CAPTAIN GEN</div>
+        <p class="brand-tag">Đơn vị đồng hành giáo dục gia đình. Thấu hiểu chính mình - Đồng hành đúng cách - Kiến tạo hạnh phúc.</p>
+        <div class="socials">
+          <a aria-label="Facebook" href="https://www.facebook.com/captaingen.giaoduc.donghanhgiadinh">f</a>
+          <a aria-label="Zalo" href="https://zalo.me/3110933856666144714">Z</a>
+          <a aria-label="YouTube" href="https://www.youtube.com/@captaingenofficial">▶</a>
+        </div>
+      </div>
+      <div class="fcol">
+        <h4>Captain Gen</h4>
+        <ul>
+          <li><a href="https://www.captaingen.vn/gioi-thieu-captain-gen">Giới thiệu</a></li>
+          <li><a href="#meaning">Ý nghĩa Ban cố vấn</a></li>
+          <li><a href="#domains">Năng lực cố vấn</a></li>
+          <li><a href="#launch">Dấu mốc hợp tác</a></li>
+        </ul>
+      </div>
+      <div class="fcol">
+        <h4>Đội ngũ</h4>
+        <ul>
+          <li><a href="#advisors">Ban cố vấn</a></li>
+          <li><a href="https://www.captaingen.vn/ban-chuyen-gia-trainer">Chuyên gia & Trainer</a></li>
+          <li><a href="#governance">Cơ chế đồng hành</a></li>
+          <li><a href="#consult">Liên hệ tư vấn</a></li>
+        </ul>
+      </div>
+      <div class="fcol">
+        <h4>Hành trình</h4>
+        <ul>
+          <li><a href="https://www.captaingen.vn/phat-trien-nhan-tai">Phát triển nhân tài</a></li>
+          <li><a href="https://www.captaingen.vn/life-coach-hanh-phuc-tu-than">Hạnh phúc tự thân</a></li>
+          <li><a href="https://www.captaingen.vn/">Trang chủ</a></li>
+          <li><a href="#consult">Tư vấn hành trình</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="value-strip">
+      <div class="value-strip-inner">
+        <div class="value-item"><span class="dot"></span>Uy tín</div>
+        <div class="value-item"><span class="dot"></span>Chuẩn hóa</div>
+        <div class="value-item"><span class="dot"></span>Đồng hành</div>
+        <div class="value-item"><span class="dot"></span>Giá trị nhân văn</div>
+      </div>
+    </div>
+    <div class="copyright">© Captain Gen - Redesign concept page</div>
+  </footer>
+</body>
+</html>
