@@ -1,0 +1,1712 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Captain Gen - Project Delivery & Capability Agreement Hub</title>
+  <meta name="description"
+    content="Dashboard theo dõi tiến độ triển khai và mức độ đồng thuận năng lực doanh nghiệp của dự án Captain Gen." />
+  <style>
+    :root {
+      --bg: #f4f7f5;
+      --panel: #ffffff;
+      --panel-soft: #f8faf9;
+      --text: #18342c;
+      --muted: #667a73;
+      --line: #dde7e2;
+      --green-950: #123b2f;
+      --green-800: #1f5f4b;
+      --green-650: #2c7a61;
+      --green-500: #4a9b7a;
+      --green-200: #cfe6dc;
+      --green-100: #e8f3ee;
+      --amber: #b7791f;
+      --amber-bg: #fff6dc;
+      --red: #b42318;
+      --red-bg: #fff0ef;
+      --blue: #2563eb;
+      --blue-bg: #eef4ff;
+      --gray: #667085;
+      --shadow: 0 10px 28px rgba(27, 64, 51, .08);
+      --radius: 18px;
+      --radius-sm: 12px;
+    }
+
+    * {
+      box-sizing: border-box
+    }
+
+    html {
+      scroll-behavior: smooth
+    }
+
+    body {
+      margin: 0;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none
+    }
+
+    button {
+      font: inherit
+    }
+
+    .app {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 270px minmax(0, 1fr);
+    }
+
+    .sidebar {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      padding: 24px 18px;
+      background: linear-gradient(180deg, var(--green-950), #173f34);
+      color: #fff;
+      overflow: auto;
+    }
+
+    .brand {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      padding: 4px 6px 22px;
+      border-bottom: 1px solid rgba(255, 255, 255, .12);
+      margin-bottom: 18px;
+    }
+
+    .brand-mark {
+      width: 42px;
+      height: 42px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      background: rgba(255, 255, 255, .12);
+      font-weight: 800;
+      letter-spacing: .04em;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 15px;
+      line-height: 1.25;
+    }
+
+    .brand p {
+      margin: 4px 0 0;
+      font-size: 12px;
+      color: rgba(255, 255, 255, .68);
+    }
+
+    .nav-label {
+      margin: 20px 10px 8px;
+      color: rgba(255, 255, 255, .52);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+    }
+
+    .nav {
+      display: grid;
+      gap: 4px;
+    }
+
+    .nav a {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      padding: 10px 12px;
+      border-radius: 10px;
+      color: rgba(255, 255, 255, .78);
+      font-size: 14px;
+    }
+
+    .nav a:hover,
+    .nav a.active {
+      background: rgba(255, 255, 255, .11);
+      color: #fff;
+    }
+
+    .nav-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: currentColor;
+      opacity: .7;
+    }
+
+    .sidebar-footer {
+      margin-top: 24px;
+      padding: 14px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, .08);
+      font-size: 12px;
+      color: rgba(255, 255, 255, .72);
+    }
+
+    main {
+      min-width: 0;
+      padding: 28px 34px 60px
+    }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      gap: 24px;
+      align-items: flex-start;
+      margin-bottom: 24px;
+    }
+
+    .eyebrow {
+      margin: 0 0 7px;
+      text-transform: uppercase;
+      letter-spacing: .08em;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--green-650);
+    }
+
+    .topbar h2 {
+      margin: 0;
+      font-size: 31px;
+      letter-spacing: -.025em;
+      line-height: 1.2;
+    }
+
+    .topbar p {
+      margin: 8px 0 0;
+      max-width: 820px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .top-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .btn {
+      border: 1px solid var(--line);
+      background: var(--panel);
+      border-radius: 10px;
+      padding: 9px 12px;
+      cursor: pointer;
+      color: var(--text);
+      font-weight: 650;
+      font-size: 13px;
+      box-shadow: 0 2px 7px rgba(27, 64, 51, .04);
+    }
+
+    .btn:hover {
+      border-color: #b8cbc2
+    }
+
+    .btn.primary {
+      color: #fff;
+      background: var(--green-800);
+      border-color: var(--green-800);
+    }
+
+    .section {
+      scroll-margin-top: 18px;
+      margin-top: 28px
+    }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      align-items: end;
+      margin-bottom: 14px;
+    }
+
+    .section-head h3 {
+      margin: 0;
+      font-size: 21px;
+      letter-spacing: -.015em;
+    }
+
+    .section-head p {
+      margin: 4px 0 0;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .section-note {
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .panel {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    .snapshot-grid {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .snapshot-card {
+      padding: 17px;
+      min-height: 132px;
+    }
+
+    .snapshot-card .label {
+      font-size: 11px;
+      color: var(--muted);
+      text-transform: uppercase;
+      font-weight: 800;
+      letter-spacing: .07em;
+      margin-bottom: 10px;
+    }
+
+    .snapshot-card .value {
+      font-size: 18px;
+      line-height: 1.3;
+      font-weight: 780;
+      letter-spacing: -.015em;
+    }
+
+    .snapshot-card .sub {
+      margin-top: 10px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      border-radius: 999px;
+      padding: 5px 9px;
+      font-size: 12px;
+      font-weight: 760;
+      white-space: nowrap;
+    }
+
+    .status-pill::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: currentColor;
+    }
+
+    .on-track {
+      color: #1c7b58;
+      background: #e8f6ef
+    }
+
+    .at-risk {
+      color: #a76200;
+      background: var(--amber-bg)
+    }
+
+    .blocked {
+      color: var(--red);
+      background: var(--red-bg)
+    }
+
+    .neutral {
+      color: #56655f;
+      background: #eef2f0
+    }
+
+    .info {
+      color: #2456bd;
+      background: var(--blue-bg)
+    }
+
+    .four-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .focus-card {
+      padding: 18px;
+      min-height: 180px;
+    }
+
+    .focus-card h4 {
+      margin: 0 0 12px;
+      font-size: 14px;
+    }
+
+    .focus-card ul {
+      margin: 0;
+      padding-left: 18px;
+      color: #394f47;
+      font-size: 13px;
+    }
+
+    .focus-card li+li {
+      margin-top: 8px
+    }
+
+    .table-wrap {
+      overflow: auto;
+      border-radius: var(--radius);
+      border: 1px solid var(--line);
+      background: var(--panel);
+      box-shadow: var(--shadow);
+    }
+
+    table {
+      border-collapse: collapse;
+      width: 100%;
+      min-width: 900px;
+    }
+
+    th,
+    td {
+      padding: 14px 14px;
+      border-bottom: 1px solid var(--line);
+      text-align: left;
+      vertical-align: middle;
+      font-size: 13px;
+    }
+
+    th {
+      background: var(--panel-soft);
+      color: #50675f;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: .055em;
+      white-space: nowrap;
+    }
+
+    tbody tr:last-child td {
+      border-bottom: 0
+    }
+
+    .cap-name {
+      font-weight: 780;
+      min-width: 250px;
+    }
+
+    .priority {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      font-weight: 850;
+      color: var(--green-950);
+      background: var(--green-100);
+      border: 1px solid var(--green-200);
+    }
+
+    .agreement-cell {
+      min-width: 122px;
+    }
+
+    .stage {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 650;
+      color: #435951;
+    }
+
+    .stage-mark {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      border: 1px solid var(--line);
+      background: #fff;
+      font-size: 12px;
+      font-weight: 850;
+      flex: 0 0 auto;
+    }
+
+    .stage.agreed .stage-mark {
+      color: #fff;
+      background: var(--green-650);
+      border-color: var(--green-650);
+    }
+
+    .stage.active .stage-mark {
+      color: var(--amber);
+      background: var(--amber-bg);
+      border-color: #f0d89d;
+    }
+
+    .stage.waiting .stage-mark {
+      color: var(--blue);
+      background: var(--blue-bg);
+      border-color: #cad8ff;
+    }
+
+    .stage.not-started {
+      color: #8a9993
+    }
+
+    .stage.not-started .stage-mark {
+      background: #f5f7f6;
+      color: #9ba8a3
+    }
+
+    .stage.revisit .stage-mark {
+      color: var(--red);
+      background: var(--red-bg);
+      border-color: #f3c4c0;
+    }
+
+    .workstream-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .workstream-card {
+      overflow: hidden
+    }
+
+    .workstream-card .ws-head {
+      padding: 18px 18px 14px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 14px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .ws-title h4 {
+      margin: 0;
+      font-size: 16px;
+    }
+
+    .ws-title p {
+      margin: 5px 0 0;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .ws-body {
+      padding: 17px 18px
+    }
+
+    .ws-meta {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .meta-box {
+      padding: 11px 12px;
+      background: var(--panel-soft);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+    }
+
+    .meta-box .k {
+      font-size: 10px;
+      text-transform: uppercase;
+      font-weight: 800;
+      letter-spacing: .05em;
+      color: var(--muted);
+    }
+
+    .meta-box .v {
+      margin-top: 5px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .ws-list {
+      display: grid;
+      gap: 10px;
+      font-size: 13px;
+    }
+
+    .ws-row {
+      display: grid;
+      grid-template-columns: 105px 1fr;
+      gap: 10px;
+    }
+
+    .ws-row strong {
+      color: #42584f
+    }
+
+    details {
+      margin-top: 14px;
+      border-top: 1px dashed var(--line);
+      padding-top: 12px;
+    }
+
+    summary {
+      cursor: pointer;
+      font-size: 12px;
+      font-weight: 750;
+      color: var(--green-650);
+    }
+
+    .detail-content {
+      margin-top: 12px;
+      display: grid;
+      gap: 10px;
+      font-size: 12px;
+      color: #42584f;
+    }
+
+    .cycle-layout {
+      display: grid;
+      grid-template-columns: 260px 1fr;
+      gap: 14px;
+    }
+
+    .cycle-summary {
+      padding: 19px
+    }
+
+    .cycle-no {
+      font-size: 42px;
+      font-weight: 880;
+      letter-spacing: -.05em;
+      color: var(--green-800);
+    }
+
+    .cycle-summary h4 {
+      margin: 2px 0 8px
+    }
+
+    .cycle-summary p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 13px
+    }
+
+    .cycle-board {
+      padding: 14px
+    }
+
+    .cycle-columns {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .cycle-col {
+      background: var(--panel-soft);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 14px;
+      min-height: 190px;
+    }
+
+    .cycle-col h5 {
+      margin: 0 0 10px;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: .055em;
+    }
+
+    .item {
+      padding: 9px 10px;
+      border-radius: 10px;
+      background: #fff;
+      border: 1px solid var(--line);
+      font-size: 12px;
+    }
+
+    .item+.item {
+      margin-top: 8px
+    }
+
+    .roadmap {
+      display: grid;
+      gap: 12px;
+    }
+
+    .phase-row {
+      display: grid;
+      grid-template-columns: 175px 1fr;
+      gap: 16px;
+      align-items: stretch;
+    }
+
+    .phase-label {
+      padding: 16px;
+      border-radius: 14px;
+      background: var(--green-950);
+      color: #fff;
+    }
+
+    .phase-label strong {
+      display: block;
+      font-size: 14px
+    }
+
+    .phase-label span {
+      display: block;
+      margin-top: 5px;
+      font-size: 12px;
+      color: rgba(255, 255, 255, .67)
+    }
+
+    .phase-track {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .milestone {
+      position: relative;
+      padding: 14px;
+      border-radius: 14px;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      min-height: 115px;
+    }
+
+    .milestone.active {
+      border-color: #9dcab8;
+      box-shadow: inset 0 0 0 1px #bfe1d4
+    }
+
+    .milestone .month {
+      font-size: 11px;
+      color: var(--green-650);
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: .05em;
+    }
+
+    .milestone h5 {
+      margin: 7px 0 5px;
+      font-size: 12px
+    }
+
+    .milestone p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 11px
+    }
+
+    .variance {
+      display: inline-flex;
+      margin-top: 9px;
+      padding: 4px 7px;
+      border-radius: 999px;
+      font-size: 10px;
+      font-weight: 800;
+      color: var(--red);
+      background: var(--red-bg);
+    }
+
+    .controls-grid {
+      display: grid;
+      grid-template-columns: 1.25fr .75fr;
+      gap: 14px;
+    }
+
+    .control-list {
+      padding: 8px
+    }
+
+    .control-item {
+      display: grid;
+      grid-template-columns: 110px 1fr auto;
+      gap: 12px;
+      padding: 13px 10px;
+      border-bottom: 1px solid var(--line);
+      align-items: start;
+    }
+
+    .control-item:last-child {
+      border-bottom: 0
+    }
+
+    .control-type {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: var(--muted)
+    }
+
+    .control-title {
+      font-size: 13px;
+      font-weight: 750
+    }
+
+    .control-desc {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 3px
+    }
+
+    .decision-box {
+      padding: 18px
+    }
+
+    .decision-box h4 {
+      margin: 0 0 13px;
+      font-size: 15px
+    }
+
+    .decision-box .decision {
+      padding: 12px;
+      border-radius: 12px;
+      border: 1px solid #ecd69e;
+      background: #fff9e9;
+      font-size: 12px;
+    }
+
+    .decision+.decision {
+      margin-top: 9px
+    }
+
+    .resource-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .resource-card {
+      padding: 16px
+    }
+
+    .resource-card h4 {
+      margin: 0 0 12px;
+      font-size: 14px
+    }
+
+    .resource-link {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 9px 0;
+      border-bottom: 1px solid var(--line);
+      font-size: 12px;
+    }
+
+    .resource-link:last-child {
+      border-bottom: 0
+    }
+
+    .resource-link span:last-child {
+      color: var(--green-650);
+      font-weight: 750
+    }
+
+    .timeline {
+      padding: 6px 18px 18px
+    }
+
+    .timeline-item {
+      position: relative;
+      display: grid;
+      grid-template-columns: 90px 1fr;
+      gap: 16px;
+      padding: 15px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .timeline-item:last-child {
+      border-bottom: 0
+    }
+
+    .timeline-date {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--green-650)
+    }
+
+    .timeline-title {
+      font-size: 13px;
+      font-weight: 750
+    }
+
+    .timeline-desc {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 3px
+    }
+
+    .footer-note {
+      margin-top: 28px;
+      padding: 16px 18px;
+      border-radius: 14px;
+      border: 1px dashed #b9c9c2;
+      color: var(--muted);
+      font-size: 12px;
+      background: rgba(255, 255, 255, .52);
+    }
+
+    @media(max-width:1250px) {
+      .snapshot-grid {
+        grid-template-columns: repeat(3, 1fr)
+      }
+
+      .four-grid {
+        grid-template-columns: repeat(2, 1fr)
+      }
+
+      .resource-grid {
+        grid-template-columns: repeat(2, 1fr)
+      }
+
+      .cycle-columns {
+        grid-template-columns: repeat(2, 1fr)
+      }
+    }
+
+    @media(max-width:950px) {
+      .app {
+        grid-template-columns: 1fr
+      }
+
+      .sidebar {
+        position: relative;
+        height: auto
+      }
+
+      .nav {
+        grid-template-columns: repeat(2, 1fr)
+      }
+
+      main {
+        padding: 24px 18px 50px
+      }
+
+      .workstream-grid,
+      .controls-grid,
+      .cycle-layout {
+        grid-template-columns: 1fr
+      }
+
+      .phase-row {
+        grid-template-columns: 1fr
+      }
+
+      .phase-track {
+        grid-template-columns: repeat(2, 1fr)
+      }
+    }
+
+    @media(max-width:640px) {
+      .topbar {
+        flex-direction: column
+      }
+
+      .snapshot-grid,
+      .four-grid,
+      .resource-grid,
+      .cycle-columns,
+      .phase-track {
+        grid-template-columns: 1fr
+      }
+
+      .nav {
+        grid-template-columns: 1fr
+      }
+
+      .topbar h2 {
+        font-size: 25px
+      }
+
+      .ws-meta {
+        grid-template-columns: 1fr
+      }
+
+      .ws-row {
+        grid-template-columns: 1fr
+      }
+
+      .control-item {
+        grid-template-columns: 1fr
+      }
+    }
+
+    @media print {
+
+      .sidebar,
+      .top-actions {
+        display: none !important
+      }
+
+      .app {
+        display: block
+      }
+
+      main {
+        padding: 0
+      }
+
+      body {
+        background: #fff
+      }
+
+      .panel,
+      .table-wrap {
+        box-shadow: none
+      }
+
+      .section {
+        break-inside: avoid
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <script>
+    var pass = prompt("Vui lòng nhập mã bảo vệ để truy cập:");
+    if (pass !== "2828") {
+      document.documentElement.innerHTML = "";
+      window.close();
+      window.location.href = "about:blank";
+    }
+  </script>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark">CG</div>
+        <div>
+          <h1>Captain Gen</h1>
+          <p>Project Delivery & Capability Agreement Hub</p>
+        </div>
+      </div>
+
+      <div class="nav-label">Dashboard</div>
+      <nav class="nav" id="nav">
+        <a href="#overview" class="active"><span class="nav-dot"></span>Tổng quan</a>
+        <a href="#capabilities"><span class="nav-dot"></span>Năng lực Doanh nghiệp</a>
+        <a href="#workstreams"><span class="nav-dot"></span>Workstream</a>
+        <a href="#cycle"><span class="nav-dot"></span>Cycle hiện tại</a>
+        <a href="#roadmap"><span class="nav-dot"></span>Lộ trình</a>
+        <a href="#controls"><span class="nav-dot"></span>Điểm cần xử lý</a>
+        <a href="#agreements"><span class="nav-dot"></span>Hồ sơ Đồng thuận</a>
+        <a href="#resources"><span class="nav-dot"></span>Tài nguyên</a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <strong>Nguyên tắc đọc</strong><br />
+        Capability cho biết doanh nghiệp đang cải thiện năng lực gì. Workstream cho biết đang thực thi bằng cách nào.
+        Cycle cho biết tuần này hai bên đang làm gì.
+      </div>
+    </aside>
+
+    <main>
+      <header class="topbar" id="overview">
+        <div>
+          <p class="eyebrow">Dự án đồng hành 24 tháng</p>
+          <h2>Tư vấn, Tối ưu & Triển khai Hệ thống Captain Gen</h2>
+        </div>
+        <div class="top-actions">
+          <button class="btn" onclick="window.print()">In / Xuất PDF</button>
+          <button class="btn" onclick="scrollToSection('resources')">Tài nguyên dự án</button>
+          <button class="btn primary" onclick="scrollToSection('agreements')">Hồ sơ Đồng thuận</button>
+        </div>
+      </header>
+
+      <section class="section">
+        <div class="section-head">
+          <div>
+            <h3>Executive Snapshot</h3>
+            <p>Góc nhìn nhanh dành cho Ban Lãnh đạo.</p>
+          </div>
+          <span class="section-note">Cập nhật gần nhất: 20/07/2026</span>
+        </div>
+
+        <div class="snapshot-grid">
+          <div class="snapshot-card panel">
+            <div class="label">Sức khỏe dự án</div>
+            <div class="value"><span class="status-pill on-track">On Track</span></div>
+            <div class="sub">Dự án đang bám sát tiến độ. Website đang trong giai đoạn xử lý nội dung.</div>
+          </div>
+          <div class="snapshot-card panel">
+            <div class="label">Phase hiện tại</div>
+            <div class="value">Phase 1</div>
+            <div class="sub">Xây dựng và đưa các năng lực nền tảng vào vận hành.</div>
+          </div>
+          <div class="snapshot-card panel">
+            <div class="label">Capability ưu tiên cao nhất</div>
+            <div class="value">Phát triển mạng lưới đối tác</div>
+            <div class="sub">Mức ưu tiên: 10/10.</div>
+          </div>
+          <div class="snapshot-card panel">
+            <div class="label">Mốc gần nhất</div>
+            <div class="value">Đồng thuận Triển khai</div>
+            <div class="sub">Cho phạm vi sử dụng nội bộ PartnerHub.</div>
+          </div>
+          <div class="snapshot-card panel">
+            <div class="label">Workstream hoạt động</div>
+            <div class="value">4</div>
+            <div class="sub">Đối tác, Data/SOP, Website và LMS.</div>
+          </div>
+          <div class="snapshot-card panel">
+            <div class="label">Điểm cần chú ý</div>
+            <div class="value">Re-baseline Website</div>
+            <div class="sub">Scope thực tế lớn hơn đáng kể so với Baseline.</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-head">
+          <div>
+            <h3>Đã làm - Đang làm - Cần chú ý - Tiếp theo</h3>
+            <p>Bốn câu hỏi quan trọng nhất của dự án ở thời điểm hiện tại.</p>
+          </div>
+        </div>
+        <div class="four-grid">
+          <div class="focus-card panel">
+            <h4>Đã làm được</h4>
+            <ul>
+              <li>PartnerHub đã hoàn tất phần triển khai chính.</li>
+              <li>Đã bắt đầu kiểm nghiệm với nhân sự nội bộ.</li>
+              <li>Đã thu gom tài liệu từ 4/5 phòng ban.</li>
+              <li>Website đã được phát triển với phạm vi thực tế mở rộng đáng kể.</li>
+            </ul>
+          </div>
+          <div class="focus-card panel">
+            <h4>Đang làm</h4>
+            <ul>
+              <li>Kiểm nghiệm PartnerHub với nhân sự nội bộ.</li>
+              <li>Tiếp nhận, phân loại và xử lý Feedback.</li>
+              <li>Đánh giá lại Scope Website và cách chia Release.</li>
+              <li>Chuẩn bị bước cấu trúc hóa Data/SOP sau khi hoàn tất thu gom.</li>
+            </ul>
+          </div>
+          <div class="focus-card panel">
+            <h4>Cần chú ý</h4>
+            <ul>
+              <li>Website vượt Baseline ban đầu và chưa Release.</li>
+              <li>Phòng Marketing chưa hoàn tất bàn giao tài liệu.</li>
+              <li>PartnerHub chưa chuyển sang sử dụng thực tế nội bộ.</li>
+              <li>Trạng thái chi tiết của LMS cần được cập nhật theo Cycle mới.</li>
+            </ul>
+          </div>
+          <div class="focus-card panel">
+            <h4>Tiếp theo</h4>
+            <ul>
+              <li>Chốt kết quả kiểm nghiệm nội bộ PartnerHub.</li>
+              <li>Đồng thuận kế hoạch Rollout nội bộ.</li>
+              <li>Re-baseline Website theo các Release.</li>
+              <li>Hoàn tất thu gom dữ liệu từ Marketing.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="capabilities">
+        <div class="section-head">
+          <div>
+            <h3>Ma trận Năng lực Doanh nghiệp × Mốc Đồng thuận</h3>
+            <p>Đây là hình ảnh trung tâm để BOD theo dõi mức trưởng thành của từng Business Capability.</p>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Năng lực Doanh nghiệp</th>
+                <th>Ưu tiên</th>
+                <th>Giải pháp</th>
+                <th>Thực thi</th>
+                <th>Kiểm nghiệm</th>
+                <th>Triển khai</th>
+                <th>Xác nhận năng lực</th>
+                <th>Sức khỏe</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="cap-name">Phát triển mạng lưới đối tác</td>
+                <td>
+                  <div class="priority">10</div>
+                </td>
+                <td class="agreement-cell">
+                  <div class="stage agreed"><span class="stage-mark">✓</span>Đã đồng thuận</div>
+                </td>
+                <td class="agreement-cell">
+                  <div class="stage agreed"><span class="stage-mark">✓</span>Đã đồng thuận</div>
+                </td>
+                <td class="agreement-cell">
+                  <div class="stage active"><span class="stage-mark">●</span>Đang thực hiện</div>
+                </td>
+                <td class="agreement-cell">
+                  <div class="stage not-started"><span class="stage-mark">○</span>Chưa bắt đầu</div>
+                </td>
+                <td class="agreement-cell">
+                  <div class="stage not-started"><span class="stage-mark">○</span>Chưa bắt đầu</div>
+                </td>
+                <td><span class="status-pill on-track">On Track</span></td>
+              </tr>
+              <tr>
+                <td class="cap-name">Quản trị dữ liệu, tài liệu & SOP</td>
+                <td>
+                  <div class="priority">8</div>
+                </td>
+                <td class="agreement-cell">
+                  <div class="stage active"><span class="stage-mark">●</span>Đang hoàn thiện</div>
+                </td>
+                <td class="agreement-cell">
+                  <div class="stage not-started"><span class="stage-mark">○</span>Chưa bắt đầu</div>
+                </td>
+                <td class="agreement-cell">
+                  <div class="stage not-started"><span class="stage-mark">○</span>Chưa bắt đầu</div>
+                </td>
+                <td class="agreement-cell">
+                  <div class="stage not-started"><span class="stage-mark">○</span>Chưa bắt đầu</div>
+                </td>
+                <td class="agreement-cell">
+                  <div class="stage not-started"><span class="stage-mark">○</span>Chưa bắt đầu</div>
+                </td>
+                <td><span class="status-pill neutral">Not Assessed</span></td>
+              </tr>
+              <tr>
+                <td class="cap-name">Truyền thông & hỗ trợ bán hàng số qua Website</td>
+                <td>
+                  <div class="priority">5</div>
+                </td>
+                <td class="agreement-cell">
+                  <div class="stage agreed"><span class="stage-mark">✓</span>Đã đồng thuận</div>
+                </td>
+                <td class="agreement-cell">
+                  <div class="stage revisit"><span class="stage-mark">!</span>Cần xem lại</div>
+                </td>
+                <td class="agreement-cell">
+                  <div class="stage not-started"><span class="stage-mark">○</span>Chưa bắt đầu</div>
+                </td>
+                <td class="agreement-cell">
+                  <div class="stage not-started"><span class="stage-mark">○</span>Chưa bắt đầu</div>
+                </td>
+                <td class="agreement-cell">
+                  <div class="stage not-started"><span class="stage-mark">○</span>Chưa bắt đầu</div>
+                <td><span class="status-pill on-track">On Track</span></td>
+              </tr>
+              <tr>
+                <td class="cap-name">Tổ chức trải nghiệm học tập & vận hành trên LMS</td>
+                <td>
+                  <div class="priority">-</div>
+                </td>
+                <td class="agreement-cell">
+                  <div class="stage not-started"><span class="stage-mark">○</span>Cần cập nhật</div>
+                </td>
+                <td class="agreement-cell">
+                  <div class="stage not-started"><span class="stage-mark">○</span>Cần cập nhật</div>
+                </td>
+                <td class="agreement-cell">
+                  <div class="stage not-started"><span class="stage-mark">○</span>Cần cập nhật</div>
+                </td>
+                <td class="agreement-cell">
+                  <div class="stage not-started"><span class="stage-mark">○</span>Cần cập nhật</div>
+                </td>
+                <td class="agreement-cell">
+                  <div class="stage not-started"><span class="stage-mark">○</span>Chưa bắt đầu</div>
+                </td>
+                <td><span class="status-pill neutral">Not Assessed</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="section" id="workstreams">
+        <div class="section-head">
+          <div>
+            <h3>Workstream đang hoạt động</h3>
+            <p>Mỗi Workstream là một luồng thực thi có Mission và điểm kết thúc rõ ràng.</p>
+          </div>
+        </div>
+
+        <div class="workstream-grid">
+          <article class="workstream-card panel">
+            <div class="ws-head">
+              <div class="ws-title">
+                <h4>WS01 - Phát triển hệ thống đối tác</h4>
+                <p>Đưa Capability Phát triển mạng lưới đối tác tới mốc Đồng thuận Triển khai.</p>
+              </div>
+              <span class="status-pill on-track">Active</span>
+            </div>
+            <div class="ws-body">
+              <div class="ws-meta">
+                <div class="meta-box">
+                  <div class="k">Mốc hiện tại</div>
+                  <div class="v">Đồng thuận Kiểm nghiệm</div>
+                </div>
+                <div class="meta-box">
+                  <div class="k">Target</div>
+                  <div class="v">Đồng thuận Triển khai</div>
+                </div>
+              </div>
+              <div class="ws-list">
+                <div class="ws-row"><strong>Mission</strong><span>Hoàn tất kiểm nghiệm nội bộ và chuẩn bị đưa PartnerHub
+                    vào sử dụng thực tế.</span></div>
+                <div class="ws-row"><strong>Đã làm</strong><span>Hoàn tất phần triển khai chính; nhân sự nội bộ đã bắt
+                    đầu kiểm nghiệm.</span></div>
+                <div class="ws-row"><strong>Hiện tại</strong><span>Test luồng nghiệp vụ, phân loại Feedback, fix Defect
+                    được xác nhận.</span></div>
+                <div class="ws-row"><strong>Tiếp theo</strong><span>Chốt Known Items → thống nhất kế hoạch Rollout nội
+                    bộ → Stabilization.</span></div>
+              </div>
+              <details>
+                <summary>Xem sâu hơn</summary>
+                <div class="detail-content">
+                  <div><strong>Đội triển khai:</strong> hỗ trợ test, tổng hợp Feedback, xử lý Defect.</div>
+                  <div><strong>Captain Gen:</strong> kiểm nghiệm luồng thực tế, xác nhận vấn đề và phản hồi.</div>
+                  <div><strong>Exit condition:</strong> hoàn tất Đồng thuận Triển khai cho phạm vi sử dụng nội bộ.</div>
+                </div>
+              </details>
+            </div>
+          </article>
+
+          <article class="workstream-card panel">
+            <div class="ws-head">
+              <div class="ws-title">
+                <h4>WS02 - Rà soát & cấu trúc Data/SOP</h4>
+                <p>Xây nền cho Capability Quản trị dữ liệu, tài liệu và SOP.</p>
+              </div>
+              <span class="status-pill info">Active</span>
+            </div>
+            <div class="ws-body">
+              <div class="ws-meta">
+                <div class="meta-box">
+                  <div class="k">Tiến độ thu gom</div>
+                  <div class="v">4/5 phòng ban</div>
+                </div>
+                <div class="meta-box">
+                  <div class="k">Đang chờ</div>
+                  <div class="v">Phòng Marketing</div>
+                </div>
+              </div>
+              <div class="ws-list">
+                <div class="ws-row"><strong>Mission</strong><span>Hoàn tất thu gom và hình thành cấu trúc thông tin có
+                    thể quản trị lâu dài.</span></div>
+                <div class="ws-row"><strong>Đã làm</strong><span>Đối ngoại, Đào tạo, Tài chính và Kinh doanh đã bàn
+                    giao.</span></div>
+                <div class="ws-row"><strong>Hiện tại</strong><span>Chờ Marketing và chuẩn bị bước kiểm kê, phân loại,
+                    Information Architecture.</span></div>
+                <div class="ws-row"><strong>Tiếp theo</strong><span>Ownership → tái cấu trúc → nguyên tắc quản trị và
+                    duy trì.</span></div>
+              </div>
+            </div>
+          </article>
+
+          <article class="workstream-card panel">
+            <div class="ws-head">
+              <div class="ws-title">
+                <h4>WS03 - Website / Digital Sales Kit</h4>
+                <p>Phục vụ Capability Truyền thông và hỗ trợ bán hàng số.</p>
+              </div>
+              <span class="status-pill on-track">Active</span>
+            </div>
+            <div class="ws-body">
+              <div class="ws-meta">
+                <div class="meta-box">
+                  <div class="k">Trạng thái</div>
+                  <div class="v">Đang xử lý nội dung</div>
+                </div>
+                <div class="meta-box">
+                  <div class="k">Tiến độ</div>
+                  <div class="v">Bám sát kế hoạch</div>
+                </div>
+              </div>
+              <div class="ws-list">
+                <div class="ws-row"><strong>Mission</strong><span>Hoàn thiện và đưa Website vào hoạt động.</span></div>
+                <div class="ws-row"><strong>Hiện tại</strong><span>Đang trong quá trình xử lý nội dung, hình ảnh và
+                    upload dữ liệu.</span></div>
+                <div class="ws-row"><strong>Tiếp theo</strong><span>Hoàn tất kiểm thử và Release.</span></div>
+              </div>
+            </div>
+          </article>
+
+          <article class="workstream-card panel">
+            <div class="ws-head">
+              <div class="ws-title">
+                <h4>WS04 - LMS & trải nghiệm học tập</h4>
+                <p>Phục vụ Capability Tổ chức trải nghiệm học tập và vận hành.</p>
+              </div>
+              <span class="status-pill neutral">Chưa cập nhật</span>
+            </div>
+            <div class="ws-body">
+              <div class="ws-meta">
+                <div class="meta-box">
+                  <div class="k">Roadmap</div>
+                  <div class="v">Tháng 2–6</div>
+                </div>
+                <div class="meta-box">
+                  <div class="k">Trạng thái</div>
+                  <div class="v">Cần cập nhật</div>
+                </div>
+              </div>
+              <div class="ws-list">
+                <div class="ws-row"><strong>Phạm vi</strong><span>Learning outcome, báo cáo, module nội bộ, trải nghiệm
+                    khách hàng và nhân sự.</span></div>
+                <div class="ws-row"><strong>Tiếp theo</strong><span>Cập nhật Capability con và mốc Đồng thuận hiện tại
+                    khi Workstream được ưu tiên.</span></div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="section" id="cycle">
+        <div class="section-head">
+          <div>
+            <h3>Cycle hiện tại</h3>
+            <p>Nhịp phối hợp tự nhiên theo tuần, có thể chứa nhiều Workstream cùng lúc.</p>
+          </div>
+        </div>
+
+        <div class="cycle-layout">
+          <div class="cycle-summary panel">
+            <div class="cycle-no">C5</div>
+            <h4>Cycle hiện tại</h4>
+            <p>15/07/2026 - 21/07/2026</p>
+            <div style="margin-top:16px">
+              <span class="status-pill info">Active</span>
+            </div>
+            <div style="margin-top:18px;font-size:12px;color:var(--muted)">
+              Mục tiêu trọng tâm: hoàn tất vòng kiểm nghiệm nội bộ PartnerHub, xử lý Website Scope và thu đủ Data/SOP
+              đầu vào.
+            </div>
+          </div>
+
+          <div class="cycle-board panel">
+            <div class="cycle-columns">
+              <div class="cycle-col">
+                <h5>Đã hoàn thành</h5>
+                <div class="item">PartnerHub hoàn tất phần Build chính.</div>
+                <div class="item">4 phòng ban đã bàn giao Data/SOP.</div>
+              </div>
+              <div class="cycle-col">
+                <h5>Đang thực hiện</h5>
+                <div class="item">Internal Test PartnerHub.</div>
+                <div class="item">Phân loại Feedback và Defect.</div>
+                <div class="item">Đánh giá lại phạm vi Website.</div>
+              </div>
+              <div class="cycle-col">
+                <h5>Chờ Captain Gen</h5>
+                <div class="item">Phòng Marketing bàn giao tài liệu.</div>
+                <div class="item">Phản hồi kết quả kiểm nghiệm PartnerHub.</div>
+              </div>
+              <div class="cycle-col">
+                <h5>Chuyển Cycle tiếp theo</h5>
+                <div class="item">Chốt điều kiện Rollout nội bộ.</div>
+                <div class="item">Re-baseline Website.</div>
+                <div class="item">Bắt đầu cấu trúc Data/SOP khi đủ đầu vào.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="roadmap">
+        <div class="section-head">
+          <div>
+            <h3>Lộ trình chương trình</h3>
+            <p>Baseline dùng để định hướng; trạng thái Capability mới phản ánh tiến độ thực tế.</p>
+          </div>
+        </div>
+
+        <div class="roadmap">
+          <div class="phase-row">
+            <div class="phase-label">
+              <strong>Phase 1 - 6 tháng</strong>
+              <span>Xây dựng và đưa các năng lực nền tảng vào vận hành.</span>
+            </div>
+            <div class="phase-track">
+              <div class="milestone active">
+                <div class="month">Tháng 1</div>
+                <h5>Đối tác · Website · Data/SOP</h5>
+                <p>Ba Workstream nền tảng khởi động song song.</p>
+                <span class="variance">Có chênh lệch</span>
+              </div>
+              <div class="milestone">
+                <div class="month">Tháng 2</div>
+                <h5>Learning Experience & Báo cáo</h5>
+                <p>Xây trải nghiệm đầu ra và khả năng theo dõi.</p>
+              </div>
+              <div class="milestone">
+                <div class="month">Tháng 3</div>
+                <h5>Module làm việc nội bộ</h5>
+                <p>Bổ sung công cụ vận hành trên hệ thống học.</p>
+              </div>
+              <div class="milestone">
+                <div class="month">Tháng 4</div>
+                <h5>Trải nghiệm khách hàng</h5>
+                <p>Hoàn thiện các luồng dành cho khách hàng.</p>
+              </div>
+              <div class="milestone">
+                <div class="month">Tháng 5</div>
+                <h5>Trải nghiệm nhân sự</h5>
+                <p>Hoàn thiện các luồng phục vụ đội ngũ nội bộ.</p>
+              </div>
+              <div class="milestone">
+                <div class="month">Tháng 6</div>
+                <h5>Hoàn thiện LMS</h5>
+                <p>Đồng bộ và hoàn thiện tổng thể hệ thống học.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="phase-row">
+            <div class="phase-label">
+              <strong>Phase 2 - 6 tháng</strong>
+              <span>Tối ưu và điều chỉnh dựa trên vận hành thực tế.</span>
+            </div>
+            <div class="panel" style="padding:18px">
+              <strong style="font-size:13px">Trọng tâm dự kiến</strong>
+              <p style="margin:7px 0 0;color:var(--muted);font-size:12px">
+                Xử lý điểm nghẽn, cải thiện trải nghiệm, tối ưu quy trình và triển khai các Optimization Backlog có giá
+                trị.
+              </p>
+            </div>
+          </div>
+
+          <div class="phase-row">
+            <div class="phase-label">
+              <strong>Phase 3 - 12 tháng</strong>
+              <span>Tư vấn và cải tiến định kỳ.</span>
+            </div>
+            <div class="panel" style="padding:18px">
+              <strong style="font-size:13px">Trọng tâm dự kiến</strong>
+              <p style="margin:7px 0 0;color:var(--muted);font-size:12px">
+                Review định kỳ, xử lý nhu cầu mới, duy trì kiến trúc hệ thống và cơ chế cải tiến liên tục.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="controls">
+        <div class="section-head">
+          <div>
+            <h3>Điểm cần xử lý</h3>
+            <p>Blocker, Decision, Dependency và Scope Change có ảnh hưởng thực sự tới dự án.</p>
+          </div>
+        </div>
+
+        <div class="controls-grid">
+          <div class="control-list panel">
+            <div class="control-item">
+              <div class="control-type">Scope Change</div>
+              <div>
+                <div class="control-title">Website vượt phạm vi Baseline ban đầu</div>
+                <div class="control-desc">Cần chia Core Release, Full Content Ecosystem và Optimization để thiết lập lại
+                  Current Forecast.</div>
+              </div>
+              <span class="status-pill at-risk">High</span>
+            </div>
+            <div class="control-item">
+              <div class="control-type">Dependency</div>
+              <div>
+                <div class="control-title">Chưa nhận tài liệu từ Phòng Marketing</div>
+                <div class="control-desc">Ảnh hưởng việc hoàn tất bước thu gom và bắt đầu cấu trúc hóa Data/SOP.</div>
+              </div>
+              <span class="status-pill info">Waiting</span>
+            </div>
+            <div class="control-item">
+              <div class="control-type">Testing</div>
+              <div>
+                <div class="control-title">PartnerHub đang trong giai đoạn kiểm nghiệm nội bộ</div>
+                <div class="control-desc">Cần chốt Defect, Known Items và điều kiện đủ để chuyển sang Đồng thuận Triển
+                  khai.</div>
+              </div>
+              <span class="status-pill on-track">In Progress</span>
+            </div>
+          </div>
+
+          <aside class="decision-box panel">
+            <h4>Quyết định cần chốt gần nhất</h4>
+            <div class="decision">
+              <strong>1. Website Release Strategy</strong><br />
+              Chốt phạm vi Core Release và Current Forecast mới.
+            </div>
+            <div class="decision">
+              <strong>2. PartnerHub Internal Rollout</strong><br />
+              Xác định điều kiện đủ để đưa vào sử dụng nội bộ.
+            </div>
+            <div class="decision">
+              <strong>3. Data/SOP Collection Closure</strong><br />
+              Chốt thời điểm Phòng Marketing hoàn tất bàn giao.
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <section class="section" id="agreements">
+        <div class="section-head">
+          <div>
+            <h3>Hồ sơ Đồng thuận</h3>
+            <p>Năm mốc chính thức xác nhận mức trưởng thành của từng Năng lực Doanh nghiệp.</p>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Capability</th>
+                <th>Đồng thuận Giải pháp</th>
+                <th>Đồng thuận Thực thi</th>
+                <th>Đồng thuận Kiểm nghiệm</th>
+                <th>Đồng thuận Triển khai</th>
+                <th>Xác nhận Năng lực DN</th>
+                <th>Hồ sơ</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="cap-name">Phát triển mạng lưới đối tác</td>
+                <td><span class="status-pill on-track">Đã đồng thuận</span></td>
+                <td><span class="status-pill on-track">Đã đồng thuận</span></td>
+                <td><span class="status-pill at-risk">Đang thực hiện</span></td>
+                <td><span class="status-pill neutral">Chưa bắt đầu</span></td>
+                <td><span class="status-pill neutral">Chưa bắt đầu</span></td>
+                <td><button class="btn" onclick="alert('Liên kết hồ sơ sẽ được cập nhật tại đây.')">Xem hồ sơ</button>
+                </td>
+              </tr>
+              <tr>
+                <td class="cap-name">Quản trị Data/SOP</td>
+                <td><span class="status-pill at-risk">Đang thực hiện</span></td>
+                <td><span class="status-pill neutral">Chưa bắt đầu</span></td>
+                <td><span class="status-pill neutral">Chưa bắt đầu</span></td>
+                <td><span class="status-pill neutral">Chưa bắt đầu</span></td>
+                <td><span class="status-pill neutral">Chưa bắt đầu</span></td>
+                <td><button class="btn" onclick="alert('Liên kết hồ sơ sẽ được cập nhật tại đây.')">Xem hồ sơ</button>
+                </td>
+              </tr>
+              <tr>
+                <td class="cap-name">Website / Digital Sales Kit</td>
+                <td><span class="status-pill on-track">Đã đồng thuận</span></td>
+                <td><span class="status-pill blocked">Cần xem lại</span></td>
+                <td><span class="status-pill neutral">Chưa bắt đầu</span></td>
+                <td><span class="status-pill neutral">Chưa bắt đầu</span></td>
+                <td><span class="status-pill neutral">Chưa bắt đầu</span></td>
+                <td><button class="btn" onclick="alert('Liên kết hồ sơ sẽ được cập nhật tại đây.')">Xem hồ sơ</button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="section" id="resources">
+        <div class="section-head">
+          <div>
+            <h3>Tài nguyên dự án</h3>
+            <p>Cổng truy cập nhanh tới các hệ thống, tài liệu và kênh làm việc.</p>
+          </div>
+        </div>
+
+        <div class="resource-grid">
+          <div class="resource-card panel">
+            <h4>Kênh trao đổi</h4>
+            <a class="resource-link" href="#"><span>Nhóm chung</span><span>Mở ↗</span></a>
+            <a class="resource-link" href="#"><span>Nhóm Đối tác</span><span>Mở ↗</span></a>
+            <a class="resource-link" href="#"><span>Nhóm Website</span><span>Mở ↗</span></a>
+            <a class="resource-link" href="#"><span>Nhóm LMS</span><span>Mở ↗</span></a>
+          </div>
+          <div class="resource-card panel">
+            <h4>Hệ thống</h4>
+            <a class="resource-link" href="#"><span>PartnerHub</span><span>Mở ↗</span></a>
+            <a class="resource-link" href="#"><span>Website Preview</span><span>Mở ↗</span></a>
+            <a class="resource-link" href="#"><span>LMS</span><span>Mở ↗</span></a>
+          </div>
+          <div class="resource-card panel">
+            <h4>Tài liệu</h4>
+            <a class="resource-link" href="#"><span>Project Drive</span><span>Mở ↗</span></a>
+            <a class="resource-link" href="#"><span>Roadmap</span><span>Mở ↗</span></a>
+            <a class="resource-link" href="#"><span>Biên bản họp</span><span>Mở ↗</span></a>
+          </div>
+          <div class="resource-card panel">
+            <h4>Governance</h4>
+            <a class="resource-link" href="#"><span>Hồ sơ Đồng thuận</span><span>Mở ↗</span></a>
+            <a class="resource-link" href="#"><span>Decision Log</span><span>Mở ↗</span></a>
+            <a class="resource-link" href="#"><span>Change Register</span><span>Mở ↗</span></a>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-head">
+          <div>
+            <h3>Lịch sử cập nhật</h3>
+            <p>Các thay đổi quan trọng được ghi nhận để Dashboard phản ánh đúng trạng thái sống của dự án.</p>
+          </div>
+        </div>
+        <div class="timeline panel">
+          <div class="timeline-item">
+            <div class="timeline-date">20/07/2026</div>
+            <div>
+              <div class="timeline-title">Chuẩn hóa kiến trúc Dashboard theo Business Capability</div>
+              <div class="timeline-desc">Chuyển trọng tâm từ Workstream sang Capability và 5 mốc Đồng thuận.</div>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-date">19/07/2026</div>
+            <div>
+              <div class="timeline-title">PartnerHub bước vào kiểm nghiệm nội bộ</div>
+              <div class="timeline-desc">Nhân sự bắt đầu test trước khi đưa vào sử dụng thực tế.</div>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-date">18/07/2026</div>
+            <div>
+              <div class="timeline-title">Ghi nhận Website vượt Scope ban đầu</div>
+              <div class="timeline-desc">Cần Re-baseline và chia chiến lược Release.</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="footer-note">
+        <strong>Ghi chú vận hành:</strong> Dashboard này được thiết kế để bảo trì thủ công ở phiên bản đầu.
+        Các liên kết hiện đang là placeholder. Khi cập nhật thực tế, nên thay trực tiếp các URL và dữ liệu trong HTML
+        hoặc tách sang <code>data.js</code> để chuẩn bị cho tự động hóa sau này.
+      </div>
+    </main>
+  </div>
+
+  <script>
+    function scrollToSection(id) {
+      document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    const sections = [...document.querySelectorAll('main section[id], header[id]')];
+    const links = [...document.querySelectorAll('#nav a')];
+
+    const observer = new IntersectionObserver(entries => {
+      const visible = entries
+        .filter(e => e.isIntersecting)
+        .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+
+      if (!visible) return;
+
+      links.forEach(link => {
+        const isActive = link.getAttribute('href') === '#' + visible.target.id;
+        link.classList.toggle('active', isActive);
+      });
+    }, { rootMargin: '-20% 0px -70% 0px', threshold: [0, .1, .25, .5] });
+
+    sections.forEach(section => observer.observe(section));
+  </script>
+</body>
+
+</html>
